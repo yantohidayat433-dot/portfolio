@@ -30,7 +30,7 @@ and Plex has no U+2011, so wrap them in `<span class="nobr">` (also inside
 `data-*` copy), e.g. the bio's «дизайн-процессах» (Nov 23).
 
 **Phones wrap all text naturally** (Nov 20, client: hand-broken lines were
-too short): `br { display: none }` at ≤700 (except inside `.knowledge__link`: the two article titles keep her breaks on phones too, Nov 23; the rule is `:not(.knowledge__link) > br`) and the sidebar's `nowrap` is
+too short): `br { display: none }` at ≤700 (except inside `.knowledge__link`: the article titles keep her breaks on phones too, Nov 23; the rule is `:not(.knowledge__link) > br`) and the sidebar's `nowrap` is
 lifted there; the `--mobile` text variants still exist (901–999 uses their
 breaks) but on phones they just flow. The old «lines > brs + 1» phone test
 no longer applies; check for line-final short words instead.
@@ -479,7 +479,7 @@ first). Phone goals: the bottom card is 55% clearer (`TALL_BOTTOM_CLEAR`).
 
 ## Sidebar (bio) and logo
 
-Order per the RU PDF (Nov 2026): three bio paragraphs (see the Nov 23 note above), squiggle, `.knowledge` (heading + two article
+Order per the RU PDF (Nov 2026): three bio paragraphs (see the Nov 23 note above), squiggle, `.knowledge` (heading + three article
 pills), divider, contacts, lang toggle. Contacts since Nov 10: «Написать
 мне» (`https://t.me/Ivanvika`) and «Почта» (`mailto:vknkta@yandex.ru`) only.
 Instagram and «Скачать PDF» were removed until the client sends links; their
@@ -491,7 +491,7 @@ so it can come back by deleting the attribute. Inline pills (`.knowledge__link`)
 `box-decoration-break: clone` plus `padding: .05em 0` (≥701; Plex's glyph
 box is 1.3em in a 1.4em line) so each line's plate fills the line box and
 two-line plates touch. Desktop vertical rhythm was
-pixel-matched to the PDF (ink rows within ~1px). Articles link to Skillbox Media.
+pixel-matched to the PDF (ink rows within ~1px). Articles link to Skillbox Media; the third (Seedance, Nov 30) took its title from the URL slug, since skillbox.ru is outside the sandbox network: check it against the live headline.
 
 Phone about sheet: side padding .9375rem like the home gutter (was .875rem, so
 the logo jumped 1px when it opened in Telegram, Nov 23); in the Telegram webview
