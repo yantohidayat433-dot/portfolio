@@ -397,7 +397,7 @@ only exist at the old crop) + the frame's right half (`basarab-c05r`, `-540`);
 (`basarab-cb07l`) + right half `basarab-c07r`; 10 = Instagram clip 1:1 cropped
 at (56,20) (`basarab-cb10`); 15 = three-stories clip 1:1 cropped at (54,0)
 (`basarab-cb15`); each with a `-m.mp4` phone file and a first-frame poster.
-The old logo cell and contain-trio CSS went with the old slides. Click on the right half / Enter / → next, left half / ← prev (as
+The old logo cell and contain-trio CSS went with the old slides. Desktop slide 2 (the grass still with the brand line, `basarab-c02`) was removed on Nov 30 at the client's request, so the desktop set is 15 slides. Click on the right half / Enter / → next, left half / ← prev (as
 on the reference), looping through a cloned first slide; the cursor plate shows «n/18» (the IIFE rewrites
 `data-cursor-label*` and the live label). The title still opens the case.
 
