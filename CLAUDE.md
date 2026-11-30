@@ -207,6 +207,8 @@ q96, re-exported Nov 27 after her edits, `?v=2`) and her phone frame `181:1920`
 is ours (q93): the two middle columns of a 2.5234x export, x 361–789, y 32–567 of
 960x600, so the side margins equal the column gap. Nov 30: an interior with the logo is slide 2 (since Dec 1 her bedroom `187:2326` + phone `187:2624`, `rovno-s04`/`-m04` `?v=2`, q93–94; first it was her living room `187:2303`, notes on that follow), so bags and grid are 3 and 4 (files keep their names): desktop `rovno-s04` + `-1077` (q86); phone `rovno-m04` is ours, rebuilt from her raw photo (export = photo × .793, a 20.7% black veil) at the photo's full height, x 159.6–800.4 of the frame, with the logo alpha recovered from the 2x export at the same scene scale (56% of the width), so the logo isn't crowded at 4:5. Later on Nov 30: the grid's phone slide became her own frame `187:2633` (`rovno-m03` `?v=2`, q88), and her gift card went in as slide 5: desktop `187:2454` (`rovno-s05` + `-1077`), phone `187:2639` (`rovno-m05`), both re-exported after her three emboss edits, `?v=4`, q93–94. The old `grid-08…11` files are gone.
 
+**Home order (Dec 1, client):** Vocamate, Rovno, Foundation, Basarab, Nadoswap, App Insiders, 3I Tech (Rovno and Basarab swapped; numbers are a CSS counter, so moving an `<article class="project">` is all it takes).
+
 **Phone home (≤700px, Nov 19, after actualsource.work).** 15px (.9375rem)
 gutters, topbar logo on the same line; covers full width at 16:10 like desktop (carousels are 4:5 on phones since
 Nov 20, see below),
