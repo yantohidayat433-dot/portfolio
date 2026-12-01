@@ -470,12 +470,16 @@ stories of her `194:11280` rebuilt as live type in TT Drugs / Euclid on
 
 **Phone pinch zoom (Dec 1, client: «как карусель в инстаграме»).** ≤700px, two
 fingers on a home carousel or static cover scale it (1–3×) around the pinch
-centre and follow the fingers; a black veil (`box-shadow` spread on the card,
-`--veil` up to .85) darkens the page and the top bar and «Почитать обо мне»
-fade out; on release everything springs back in 0.3s. A second finger landing
-mid-swipe cancels the swipe (springs back to its slide) and blocks the click.
-Native page zoom stays off over cards (`touch-action: pan-y`, now on
-`.project__media` too). Own IIFE «Phone pinch zoom» before the typo script.
+centre and follow the fingers (one transform per frame via rAF); the card goes
+to z-index 1001 above a fixed `.pinch-veil` (z 1000, `--color-ink`, opacity
+only, reaches .95 by ~1.27×), which covers the top bar and the pill too; on
+release card and veil spring back in 0.35s. The first version (box-shadow veil
++ fading the bar and pill) looked dirty and stuttered: `.projects` carried a
+permanent `will-change: transform, opacity`, a stacking context that kept the
+card under the fixed bar; on phones it now has `will-change: auto` except
+during the logo transition. A second finger mid-swipe cancels the swipe
+(springs back to its slide) and blocks the click. Native page zoom stays off
+over cards (`touch-action: pan-y`, also on `.project__media`).
 
 ## Laptop / wide-screen layout
 

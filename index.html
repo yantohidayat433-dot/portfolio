@@ -1426,10 +1426,28 @@
         touch-action: pan-y;
       }
 
+      .projects:not(.is-exiting):not(.is-entering-start) {
+        will-change: auto;
+      }
+
       .is-pinching {
-        z-index: 1000;
+        z-index: 1001;
         will-change: transform;
-        box-shadow: 0 0 0 200vmax rgba(0, 0, 0, var(--veil, 0));
+      }
+
+      .pinch-veil {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        background: var(--color-ink);
+        opacity: 0;
+        pointer-events: none;
+        visibility: hidden;
+        will-change: opacity;
+      }
+
+      .pinch-veil.is-on {
+        visibility: visible;
       }
 
       .carousel__slide--desktop {
@@ -4043,23 +4061,14 @@
 </script>
 
 <script>
-  // Phone pinch zoom: two fingers enlarge a home card over a dark veil, it springs back on release.
+  // Phone pinch zoom: two fingers lift a home card over a black veil, it springs back on release.
   (function () {
     var phone = window.matchMedia('(max-width: 700px)');
     var MAX = 3;
-    var chrome = Array.prototype.slice.call(document.querySelectorAll('.mobile-topbar, .mobile-about-toggle'));
-    function fade(o, t) {
-      chrome.forEach(function (c) {
-        c.style.transition = t ? 'opacity ' + t : 'none';
-        c.style.opacity = o;
-      });
-    }
-    function unfade() {
-      chrome.forEach(function (c) {
-        c.style.transition = '';
-        c.style.opacity = '';
-      });
-    }
+    var EASE = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
+    var veil = document.createElement('div');
+    veil.className = 'pinch-veil';
+    document.body.appendChild(veil);
     function dist(t) {
       return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
     }
@@ -4069,13 +4078,22 @@
     document.querySelectorAll('.project__carousel, .project__media').forEach(function (el) {
       var pinch = null;
       var back = null;
+      var raf = 0;
       function reset() {
         el.classList.remove('is-pinching');
         el.style.transform = '';
         el.style.transformOrigin = '';
         el.style.transition = '';
-        el.style.removeProperty('--veil');
-        unfade();
+        veil.classList.remove('is-on');
+        veil.style.transition = '';
+        veil.style.opacity = '';
+      }
+      function paint() {
+        raf = 0;
+        if (!pinch) return;
+        el.style.transform =
+          'translate3d(' + pinch.tx + 'px,' + pinch.ty + 'px,0) scale(' + pinch.sc + ')';
+        veil.style.opacity = Math.min(0.95, (pinch.sc - 1) * 3.5).toFixed(3);
       }
       el.addEventListener(
         'touchstart',
@@ -4088,10 +4106,14 @@
           }
           var r = el.getBoundingClientRect();
           var m = mid(event.touches);
-          pinch = { d: dist(event.touches), m: m };
+          pinch = { d: dist(event.touches), m: m, sc: 1, tx: 0, ty: 0 };
           el.style.transition = 'none';
           el.style.transformOrigin = m.x - r.left + 'px ' + (m.y - r.top) + 'px';
+          el.style.transform = 'translate3d(0,0,0) scale(1)';
           el.classList.add('is-pinching');
+          veil.style.transition = 'none';
+          veil.style.opacity = '0';
+          veil.classList.add('is-on');
         },
         { passive: true }
       );
@@ -4100,26 +4122,27 @@
         function (event) {
           if (!pinch || event.touches.length !== 2) return;
           event.preventDefault();
-          var sc = Math.max(1, Math.min(MAX, dist(event.touches) / pinch.d));
           var m = mid(event.touches);
-          el.style.transform =
-            'translate3d(' + (m.x - pinch.m.x) + 'px,' + (m.y - pinch.m.y) + 'px,0) scale(' + sc + ')';
-          el.style.setProperty('--veil', Math.min(0.85, (sc - 1) * 1.2).toFixed(3));
-          fade(Math.max(0, 1 - (sc - 1) * 2).toFixed(3));
+          pinch.sc = Math.max(1, Math.min(MAX, dist(event.touches) / pinch.d));
+          pinch.tx = m.x - pinch.m.x;
+          pinch.ty = m.y - pinch.m.y;
+          if (!raf) raf = requestAnimationFrame(paint);
         },
         { passive: false }
       );
       function end(event) {
         if (!pinch || event.touches.length >= 2) return;
         pinch = null;
-        el.style.transition = 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease-out';
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+        el.style.transition = 'transform 0.35s ' + EASE;
         el.style.transform = 'translate3d(0,0,0) scale(1)';
-        el.style.setProperty('--veil', '0');
-        fade(1, '0.3s ease-out');
+        veil.style.transition = 'opacity 0.35s ' + EASE;
+        veil.style.opacity = '0';
         back = setTimeout(function () {
           back = null;
           reset();
-        }, 320);
+        }, 380);
       }
       el.addEventListener('touchend', end, { passive: true });
       el.addEventListener('touchcancel', end, { passive: true });
