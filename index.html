@@ -1422,6 +1422,16 @@
         flex-basis: 200%;
       }
 
+      .project__media {
+        touch-action: pan-y;
+      }
+
+      .is-pinching {
+        z-index: 1000;
+        will-change: transform;
+        box-shadow: 0 0 0 200vmax rgba(0, 0, 0, var(--veil, 0));
+      }
+
       .carousel__slide--desktop {
         display: none;
       }
@@ -3501,7 +3511,16 @@
         'touchstart',
         function (event) {
           swiped = false;
-          if (event.touches.length > 1) return;
+          if (event.touches.length > 1) {
+            swiped = true;
+            if (drag) {
+              var d = drag;
+              drag = null;
+              if (d.raf) cancelAnimationFrame(d.raf);
+              if (d.axis === 'x') land(Math.max(0, Math.min(count, d.start)), 0);
+            }
+            return;
+          }
           var at = x;
           if (anim) {
             at = currentX();
@@ -4019,6 +4038,91 @@
       new IntersectionObserver(function (e) {
         el.classList.toggle('is-paused', !e[0].isIntersecting);
       }).observe(el);
+    });
+  })();
+</script>
+
+<script>
+  // Phone pinch zoom: two fingers enlarge a home card over a dark veil, it springs back on release.
+  (function () {
+    var phone = window.matchMedia('(max-width: 700px)');
+    var MAX = 3;
+    var chrome = Array.prototype.slice.call(document.querySelectorAll('.mobile-topbar, .mobile-about-toggle'));
+    function fade(o, t) {
+      chrome.forEach(function (c) {
+        c.style.transition = t ? 'opacity ' + t : 'none';
+        c.style.opacity = o;
+      });
+    }
+    function unfade() {
+      chrome.forEach(function (c) {
+        c.style.transition = '';
+        c.style.opacity = '';
+      });
+    }
+    function dist(t) {
+      return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+    }
+    function mid(t) {
+      return { x: (t[0].clientX + t[1].clientX) / 2, y: (t[0].clientY + t[1].clientY) / 2 };
+    }
+    document.querySelectorAll('.project__carousel, .project__media').forEach(function (el) {
+      var pinch = null;
+      var back = null;
+      function reset() {
+        el.classList.remove('is-pinching');
+        el.style.transform = '';
+        el.style.transformOrigin = '';
+        el.style.transition = '';
+        el.style.removeProperty('--veil');
+        unfade();
+      }
+      el.addEventListener(
+        'touchstart',
+        function (event) {
+          if (!phone.matches || event.touches.length !== 2) return;
+          if (back) {
+            clearTimeout(back);
+            back = null;
+            reset();
+          }
+          var r = el.getBoundingClientRect();
+          var m = mid(event.touches);
+          pinch = { d: dist(event.touches), m: m };
+          el.style.transition = 'none';
+          el.style.transformOrigin = m.x - r.left + 'px ' + (m.y - r.top) + 'px';
+          el.classList.add('is-pinching');
+        },
+        { passive: true }
+      );
+      el.addEventListener(
+        'touchmove',
+        function (event) {
+          if (!pinch || event.touches.length !== 2) return;
+          event.preventDefault();
+          var sc = Math.max(1, Math.min(MAX, dist(event.touches) / pinch.d));
+          var m = mid(event.touches);
+          el.style.transform =
+            'translate3d(' + (m.x - pinch.m.x) + 'px,' + (m.y - pinch.m.y) + 'px,0) scale(' + sc + ')';
+          el.style.setProperty('--veil', Math.min(0.85, (sc - 1) * 1.2).toFixed(3));
+          fade(Math.max(0, 1 - (sc - 1) * 2).toFixed(3));
+        },
+        { passive: false }
+      );
+      function end(event) {
+        if (!pinch || event.touches.length >= 2) return;
+        pinch = null;
+        el.style.transition = 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease-out';
+        el.style.transform = 'translate3d(0,0,0) scale(1)';
+        el.style.setProperty('--veil', '0');
+        fade(1, '0.3s ease-out');
+        back = setTimeout(function () {
+          back = null;
+          reset();
+        }, 320);
+      }
+      el.addEventListener('touchend', end, { passive: true });
+      el.addEventListener('touchcancel', end, { passive: true });
     });
   })();
 </script>
