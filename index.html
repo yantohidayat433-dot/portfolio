@@ -4093,7 +4093,7 @@
         if (!pinch) return;
         el.style.transform =
           'translate3d(' + pinch.tx + 'px,' + pinch.ty + 'px,0) scale(' + pinch.sc + ')';
-        veil.style.opacity = Math.min(0.9, ((pinch.sc - 1) / 1.5) * 0.9).toFixed(3);
+        veil.style.opacity = Math.min(0.55, ((pinch.sc - 1) / 1.5) * 0.55).toFixed(3);
       }
       el.addEventListener(
         'touchstart',
