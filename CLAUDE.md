@@ -461,6 +461,13 @@ carousel is near (they used to load on arrival, so the screen was empty at
 first). Phone goals: the bottom card is 55% clearer (`TALL_BOTTOM_CLEAR`).
 3I Tech phone cover `?v=3` (bigger logo).
 
+**Rovno last slide (Dec 1).** A shared `--pair` slide after the billboard (her
+frame `187:2959` «rovno 1440 - 28»): left = her boxes half (`rovno-s07l` q94
++ `-540`), right = the stories clip (`videos/rovno-stories.mp4`, 960x1200, 4
+stories of her `194:11280` rebuilt as live type in TT Drugs / Euclid on
+#4D1D13, `data-restart`, poster = decoded frame 0). On phones the pair gives
+two 4:5 stops. Source (HTML + Playwright render) lives outside the repo.
+
 ## Laptop / wide-screen layout
 
 - (History: project rows and case intros used to be 409/606 two-column grids
