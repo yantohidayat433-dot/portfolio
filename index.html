@@ -1440,8 +1440,9 @@
       }
 
       .pinch-veil {
-        position: fixed;
-        inset: 0;
+        position: absolute;
+        left: 0;
+        width: 100%;
         z-index: 1000;
         background: var(--color-ink);
         opacity: 0;
@@ -4097,7 +4098,8 @@
         if (!pinch) return;
         el.style.transform =
           'translate3d(' + pinch.tx + 'px,' + pinch.ty + 'px,0) scale(' + pinch.sc + ')';
-        veil.style.opacity = Math.min(0.71, (pinch.sc - 1) * 0.71).toFixed(3);
+        var t = Math.min(1, (pinch.sc - 1) / 0.5);
+        veil.style.opacity = (0.71 * (1 - (1 - t) * (1 - t))).toFixed(3);
       }
       el.addEventListener(
         'touchstart',
@@ -4115,6 +4117,11 @@
           el.style.transformOrigin = m.x - r.left + 'px ' + (m.y - r.top) + 'px';
           el.style.transform = 'translate3d(0,0,0) scale(1)';
           el.classList.add('is-pinching');
+          var vh = window.innerHeight;
+          var top = Math.max(0, window.scrollY - vh);
+          var docH = document.documentElement.scrollHeight;
+          veil.style.top = top + 'px';
+          veil.style.height = Math.min(3 * vh, docH - top) + 'px';
           veil.style.transition = 'none';
           veil.style.opacity = '0';
           veil.classList.add('is-on');
