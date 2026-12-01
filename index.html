@@ -1426,13 +1426,17 @@
         touch-action: pan-y;
       }
 
+      .project__carousel,
+      .project__media {
+        will-change: transform;
+      }
+
       .projects:not(.is-exiting):not(.is-entering-start) {
         will-change: auto;
       }
 
       .is-pinching {
         z-index: 1001;
-        will-change: transform;
       }
 
       .pinch-veil {
@@ -4093,7 +4097,7 @@
         if (!pinch) return;
         el.style.transform =
           'translate3d(' + pinch.tx + 'px,' + pinch.ty + 'px,0) scale(' + pinch.sc + ')';
-        veil.style.opacity = Math.min(0.55, ((pinch.sc - 1) / 1.5) * 0.55).toFixed(3);
+        veil.style.opacity = Math.min(0.71, (pinch.sc - 1) * 0.71).toFixed(3);
       }
       el.addEventListener(
         'touchstart',
@@ -4135,14 +4139,14 @@
         pinch = null;
         if (raf) cancelAnimationFrame(raf);
         raf = 0;
-        el.style.transition = 'transform 0.35s ' + EASE;
+        el.style.transition = 'transform 0.4s ' + EASE;
         el.style.transform = 'translate3d(0,0,0) scale(1)';
-        veil.style.transition = 'opacity 0.35s ' + EASE;
+        veil.style.transition = 'opacity 0.4s ' + EASE;
         veil.style.opacity = '0';
         back = setTimeout(function () {
           back = null;
           reset();
-        }, 380);
+        }, 430);
       }
       el.addEventListener('touchend', end, { passive: true });
       el.addEventListener('touchcancel', end, { passive: true });

@@ -472,7 +472,7 @@ stories of her `194:11280` rebuilt as live type in TT Drugs / Euclid on
 fingers on a home carousel or static cover scale it (1–3×) around the pinch
 centre and follow the fingers (one transform per frame via rAF); the card goes
 to z-index 1001 above a fixed `.pinch-veil` (z 1000, `--color-ink`, opacity
-only, grows linearly with the zoom to .55 at 2.5×, client: Instagram dims gradually and never goes near black), which covers the top bar and the pill too; on
+only, grows linearly with the zoom to .71 at 2×: measured on her Instagram screenshot, white dims to ~75/255; cards carry a permanent `will-change: transform` on phones so a pinch never re-rasterises or re-layers mid-gesture; spring back 0.4s), which covers the top bar and the pill too; on
 release card and veil spring back in 0.35s. The first version (box-shadow veil
 + fading the bar and pill) looked dirty and stuttered: `.projects` carried a
 permanent `will-change: transform, opacity`, a stacking context that kept the
