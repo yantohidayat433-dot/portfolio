@@ -42,64 +42,6 @@
       font-display: swap;
     }
 
-    /* ---------- Password gate ---------- */
-
-    body.pw-locked > :not(#pw-gate) {
-      display: none !important;
-    }
-
-    #pw-gate {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--color-white);
-    }
-
-    body:not(.pw-locked) #pw-gate {
-      display: none !important;
-    }
-
-    #pw-gate form {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      width: 260px;
-    }
-
-    #pw-gate input[type="password"] {
-      font: inherit;
-      padding: 8px 16px;
-      border: 1px solid var(--color-divider);
-      background: var(--color-white);
-      color: var(--color-ink);
-      outline: none;
-    }
-
-    #pw-gate input[type="password"]:focus {
-      border-color: var(--color-accent);
-    }
-
-    #pw-gate button {
-      font: inherit;
-      padding: 8px 16px;
-      border: 1px solid transparent;
-      background: var(--color-ink);
-      color: var(--color-white);
-      cursor: pointer;
-    }
-
-    #pw-gate button:hover {
-      background: var(--color-accent);
-    }
-
-    #pw-gate .pw-error {
-      color: var(--color-accent);
-      min-height: 1em;
-    }
-
     /* ---------- Base ---------- */
 
     *,
@@ -2011,56 +1953,7 @@
     }
   </style>
 </head>
-<body class="pw-locked">
-<div id="pw-gate">
-  <form id="pwForm" autocomplete="off">
-    <input type="password" id="pwInput" placeholder="Password" autocomplete="off" autofocus />
-    <button type="submit">Enter</button>
-    <div class="pw-error" id="pwError"></div>
-
-<script>
-  // Password gate: unlocks once per browser (localStorage) for the right SHA-256.
-  (function () {
-    var HASH = '0a0667865bc17f9d624bcf11088057bbab46336e7dae65f3d5366f4f7a18333e';
-    var STORAGE_KEY = 'portfolio-unlocked';
-    function unlock() {
-      document.body.classList.remove('pw-locked');
-      try {
-        localStorage.setItem(STORAGE_KEY, '1');
-      } catch (e) {}
-    }
-    try {
-      if (localStorage.getItem(STORAGE_KEY) === '1') {
-        unlock();
-      }
-    } catch (e) {}
-    function sha256Hex(text) {
-      var data = new TextEncoder().encode(text);
-      return crypto.subtle.digest('SHA-256', data).then(function (buf) {
-        return Array.prototype.map
-          .call(new Uint8Array(buf), function (b) {
-            return b.toString(16).padStart(2, '0');
-          })
-          .join('');
-      });
-    }
-    document.getElementById('pwForm').addEventListener('submit', function (event) {
-      event.preventDefault();
-      var value = document.getElementById('pwInput').value;
-      sha256Hex(value).then(function (hex) {
-        if (hex === HASH) {
-          unlock();
-        } else {
-          document.getElementById('pwError').textContent = 'Wrong password';
-          document.getElementById('pwInput').value = '';
-        }
-      });
-    });
-  })();
-</script>
-
-  </form>
-</div>
+<body>
 
 <div class="page">
 

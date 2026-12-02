@@ -16,14 +16,14 @@ robots.txt     the site is not meant to be indexed
 
 `index.html`, top to bottom:
 
-- **CSS**: fonts → password gate → base → layout (two independently scrolling
+- **CSS**: fonts → base → layout (two independently scrolling
   columns) → sidebar → project list → tablet (≤900px) → desktop and tablet
   (≥701px: captions, dividers) → desktop (≥901px: projects left, bio right) →
   carousels → phone (≤700px) → Foundation animations.
-- **Markup**: password gate, phone top bar, sidebar (bio, articles, contacts,
+- **Markup**: phone top bar, sidebar (bio, articles, contacts,
   language toggle), project list (three carousels and four static covers). The
   standalone case pages were archived on Nov 23 (see CLAUDE.md, commit `84ad928`).
-- **JS**: small IIFEs, each with a one-line comment: password gate, Telegram
+- **JS**: small IIFEs, each with a one-line comment: Telegram
   webview fixes, hover colours, wide-screen scrolling, language toggle, hero
   video, lazy clips, about sheet, image cyclers, pixel-snapping of covers,
   carousels, cursor label, Foundation animations.
@@ -51,7 +51,5 @@ robots.txt     the site is not meant to be indexed
 npx http-server -p 8080 -c-1
 ```
 
-The site is behind a password gate (a SHA-256 hash in the first script). For
-local testing set `localStorage['portfolio-unlocked'] = '1'` in the console.
 Use `http-server` rather than `python -m http.server` when checking video: the
 latter doesn't support range requests.

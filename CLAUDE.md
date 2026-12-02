@@ -70,8 +70,7 @@ The client asked to be reminded of these, not to do them yet:
   GitHub Pages (custom domain + DNS), asked Nov 23.
 - **Before the public release:** link previews for Telegram/iMessage/social
   (`og:title`, `og:description`, `og:image` 1200×630, `twitter:card`), a real
-  `<meta name="description">`, the page `<title>`; also consider removing the
-  password gate and checking the 404 page.
+  `<meta name="description">`, the page `<title>`, and a check of the 404 page.
 
 ## Git workflow
 
@@ -874,9 +873,6 @@ lights its tab and lifts its number/headline in.
 - Tabs light via a background-color transition on the tab itself. Don't
   go back to an opacity-animated overlay inside the `backdrop-filter`
   box: Chrome painted it in patches.
-- Local testing: the site is password-gated; set
-  `localStorage['portfolio-unlocked'] = '1'` (e.g. Playwright
-  `addInitScript`) before loading, then open via `/#case-foundation`.
 
 ## Foundation "We light the way" light slide (`.case__media--light`)
 
