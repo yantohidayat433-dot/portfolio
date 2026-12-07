@@ -467,6 +467,8 @@ stories of her `194:11280` rebuilt as live type in TT Drugs / Euclid on
 #4D1D13, `data-restart`, poster = decoded frame 0). On phones it is two
 `--phone` slides in the other order (client): stories 6/7, then boxes 7/7. Source (HTML + Playwright render) lives outside the repo.
 
+**Vocamate round (Dec 7).** Desktop is 13 slides: 2 = her logo frame `205:165` (`vocamate-s02` `?v=2`, overwrote the old brochure+logo still), 3 = new `205:172` brochure + iPhone (`vocamate-s02b` + `-1077`), then the old 3–12; old slide 8 (now 9) = her `132:5066` (`vocamate-s08` `?v=2`). Phone is 14: 2 = logo `205:409` (`vocamate-m01b`), 3 = the brochure (her `132:5077` matches the existing `vocamate-m02` to ~1.3/255, so the file was kept), 4 = iPhone `205:413` (`vocamate-m02b`), then the old m03–m12; m09 (now 11) = her `132:5249` (`vocamate-m09` `?v=4`, its 17px white export corners inpainted). All q90.
+
 **Phone pinch zoom (Dec 1, client: «как карусель в инстаграме»).** ≤700px, two
 fingers on a home carousel or static cover scale it (1–3×) around the pinch
 centre and follow the fingers (one transform per frame via rAF); the card goes
