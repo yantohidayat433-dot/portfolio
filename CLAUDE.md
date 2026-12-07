@@ -39,6 +39,28 @@ This file exists so that routine case-study updates (new PDF, new text,
 new crop) don't require re-deriving the same conventions from scratch
 each time. Read it before touching a `.case` section.
 
+## Writing case copy (Dec 7, client)
+
+The client uses a dedicated chat to write case texts (slogans, concept
+paragraphs, layout headlines) and corrects as she goes; add each rule here.
+
+- **Voice**: a woman of 40–50, well-groomed, poised, confident, strict, knows
+  her worth, yet warm: you feel her support, but she never coos. Short,
+  complete statements; no «пусть», no diminutives, no exclamations, no
+  sweetness («отвечает вам мягкостью» was too saccharine). Warmth comes from
+  certainty, not from soft words. No marketing clichés («компромиссы»,
+  «внимание к деталям») and no lecturing «должно быть».
+- **Slogans**: one short sentence, a metaphor about a feeling; no literal
+  reference to the product or to handwork. A bodily verb («потрогать») beats a
+  vague one («ощутить»). Check that it fits the name, the identity and the
+  product, not just any brand in the category.
+- **Layout copy** keeps the original's silhouette: same number of lines,
+  similar characters per line.
+- **Rovno** (approved): slogan «Тишина, которую можно потрогать» (3-word form
+  «Тишину можно потрогать»): silence is literal for textile (it dampens sound
+  and light) and the logo is embossed tone on tone. Production headline idea
+  «Ровно по вашим меркам». Concept paragraph still open.
+
 ## Case pages are archived (Nov 23)
 
 Client: cases are viewed on the home page only (the carousels); the standalone
