@@ -48,7 +48,9 @@ paragraphs, layout headlines) and corrects as she goes; add each rule here.
   her worth, yet warm: you feel her support, but she never coos. Short,
   complete statements; no «пусть», no diminutives, no exclamations, no
   sweetness («отвечает вам мягкостью» was too saccharine). Warmth comes from
-  certainty, not from soft words. No marketing clichés («компромиссы»,
+  certainty, not from soft words. But she talks to a person, she doesn't
+  coin aphorisms: full sentences, «вы», a bit of explanation, a calm «мы»
+  taking care of it (Dec 7: the clipped slogan-like version was too dry). No marketing clichés («компромиссы»,
   «внимание к деталям») and no lecturing «должно быть».
 - **Slogans**: one short sentence, a metaphor about a feeling; no literal
   reference to the product or to handwork. A bodily verb («потрогать») beats a
