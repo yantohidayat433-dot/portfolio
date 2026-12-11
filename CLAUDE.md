@@ -66,8 +66,9 @@ The client asked to be reminded of these, not to do them yet:
 - **When she adds the link to her other site:** favicon and Apple touch icon
   (`<link rel="icon">`, `<link rel="apple-touch-icon">`, 180×180); today Safari
   shows a letter and a home-screen bookmark is a screenshot.
-- **When she publishes the site:** remind her to connect her own domain to
-  GitHub Pages (custom domain + DNS), asked Nov 23.
+- **Own domain: done.** `vikaivan.space` (CNAME file on the pages branch),
+  DNS check passes; the TLS certificate was only issued on Dec 11 and
+  «Enforce HTTPS» is on since then (before that browsers showed «Не защищено»).
 - **Before the public release:** link previews for Telegram/iMessage/social
   (`og:title`, `og:description`, `og:image` 1200×630, `twitter:card`), a real
   `<meta name="description">`, the page `<title>`, and a check of the 404 page.
