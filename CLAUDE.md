@@ -67,6 +67,10 @@ The client asked to be reminded of these, not to do them yet:
   Emoji (OFL; Apple's emoji art can't be used) on transparent:
   `images/favicon-32/96.png`, root `favicon.ico` (16/32/48), and
   `images/apple-touch-icon.png` 180×180 on white (iOS fills transparency black).
+  She wanted Apple's own 💅 (not Noto; Apple's art can't be copied), so
+  `images/favicon.svg` (listed first, `sizes="any"`) holds the emoji as text:
+  each OS draws its own, Apple's on Macs, like portorocha.com's 🐈. The PNGs
+  stay as the fallback for browsers without SVG favicons (older Safari).
 - **Own domain: done.** `vikaivan.space` (CNAME file on the pages branch),
   DNS check passes; the TLS certificate was only issued on Dec 11 and
   «Enforce HTTPS» is on since then (before that browsers showed «Не защищено»).
