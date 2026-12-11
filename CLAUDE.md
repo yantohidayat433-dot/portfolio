@@ -63,9 +63,10 @@ the home page (the hash is dropped).
 
 The client asked to be reminded of these, not to do them yet:
 
-- **When she adds the link to her other site:** favicon and Apple touch icon
-  (`<link rel="icon">`, `<link rel="apple-touch-icon">`, 180×180); today Safari
-  shows a letter and a home-screen bookmark is a screenshot.
+- **Favicon: done (Dec 11).** Her pick, the 💅 emoji, rendered from Noto Color
+  Emoji (OFL; Apple's emoji art can't be used) on transparent:
+  `images/favicon-32/96.png`, root `favicon.ico` (16/32/48), and
+  `images/apple-touch-icon.png` 180×180 on white (iOS fills transparency black).
 - **Own domain: done.** `vikaivan.space` (CNAME file on the pages branch),
   DNS check passes; the TLS certificate was only issued on Dec 11 and
   «Enforce HTTPS» is on since then (before that browsers showed «Не защищено»).
