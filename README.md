@@ -10,7 +10,6 @@ index.html     the whole site: markup, one <style> in <head>, scripts at the end
 images/        WebP stills (desktop crops + "-m" phone crops), SVG marks
 videos/        muted loops (H.264, faststart)
 fonts/         WOFF2: IBM Plex Serif (UI), PP Fragment subsets (Foundation artwork)
-animations/    sandboxes and render scripts for the carousel animations and clips
 robots.txt     the site is not meant to be indexed
 ```
 
