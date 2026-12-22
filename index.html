@@ -749,6 +749,7 @@
     @keyframes ic-scroll {to{transform:translate3d(-50%,0,0)}}
     .ic-tweet {position:relative;flex:none;height:100%;aspect-ratio:547/663;margin-right:3.8cqw;overflow:hidden;border-radius:16px}
     .ic-tweet>img,.ic-tweet>svg {display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+    .ic-tweet:not(.ready) > svg {display:none}
     .ic-tweet .ink {stroke-dasharray:1 2;stroke-dashoffset:1.04;opacity:0}
     .ic-tweet.shown .ink {animation:ic-draw .74s cubic-bezier(.42,0,.2,1) var(--delay) forwards}
     .ic-tweet.shown .veil {animation:ic-fade .78s ease-in-out forwards}
@@ -3863,6 +3864,9 @@
           nextTimer = setTimeout(function () {
             if (seen && near && !busy && !drag && index + 1 < count)
               warm(index + 1, limited || index === 0);
+            // Give the post rail a head start before the banner video starts.
+            if (seen && near && !busy && !drag && slideAt(index).classList.contains('insiders-art'))
+              warm(index + 2, true);
           }, index === 0 ? 480 : 90);
         }
       }
@@ -4815,6 +4819,11 @@ stage.onclick=e=>{
    rail.appendChild(repeat);
  }
  const cards = [...rail.children];
+ for (const card of cards) {
+   const image = card.querySelector('img');
+   if (image.naturalWidth) card.classList.add('ready');
+   else image.addEventListener('load', () => card.classList.add('ready'), {once:true});
+ }
  const seen=new Set();
  const observer=new IntersectionObserver(entries=>{
    for(const e of entries){
