@@ -71,8 +71,8 @@
     body {
       margin: 0;
       padding: 0;
-      font-size: 1rem;
-      line-height: 1.4;
+      font-size: calc(16px / var(--page-zoom, 1));
+      line-height: 1.3125;
       background: var(--color-white);
       color: var(--color-ink);
       font-family: var(--font-serif);
@@ -222,10 +222,40 @@
       display: none !important;
     }
 
-    .intro__p,
     .knowledge__item {
-      white-space: nowrap;
+      white-space: normal;
     }
+
+    .intro__block .intro__p {
+      white-space: normal;
+      text-wrap: pretty;
+    }
+
+    @media (min-width: 701px) {
+      .intro__phrase {white-space: nowrap}
+    }
+
+    @media (min-width: 1400px) {
+      .intro .intro__block .intro__p br.bio-break {display: inline}
+    }
+
+    .intro .intro__block,
+    .intro__block .intro__p {
+      width: 100%;
+      max-width: none;
+      font-size: calc(16px / var(--page-zoom, 1));
+      line-height: 1.3125;
+      letter-spacing: normal;
+      text-wrap: wrap;
+    }
+    .intro__block .intro__p + .intro__p {margin-top: 0.625em}
+    .intro__block .intro__p br {display: none}
+
+    @media (min-width: 901px) {
+      .intro .intro__block {max-width: calc(100vw / 3 - 30px)}
+    }
+
+    .intro__block .intro__p:empty {display:none}
 
     .intro__block p {
       margin: 0;
@@ -250,14 +280,12 @@
     }
 
     .contact__links {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
       width: 100%;
     }
 
     .contact__links a {
       display: inline-block;
+      white-space: nowrap;
       width: fit-content;
       color: var(--color-muted);
       background-color: var(--color-plate);
@@ -313,6 +341,7 @@
     }
 
     .knowledge__links {
+      counter-reset: article;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -320,6 +349,16 @@
 
     .knowledge__item {
       margin: 0;
+      position: relative;
+      counter-increment: article;
+      padding-left: 49px;
+    }
+
+    .knowledge__item::before {
+      content: counter(article);
+      position: absolute;
+      left: 0;
+      top: 0;
     }
 
     .mobile-topbar,
@@ -433,8 +472,8 @@
     }
 
     .hover-cta__label {
-      font-size: calc(16px * var(--page-zoom, 1));
-      line-height: 1;
+      font-size: 16px;
+      line-height: 1.3125;
       white-space: nowrap;
     }
 
@@ -561,10 +600,6 @@
         max-width: none;
       }
 
-      .intro__p + .intro__p {
-        margin-top: 8px;
-      }
-
       .knowledge__link {
         padding: 0.05em 0;
       }
@@ -572,10 +607,6 @@
       .knowledge {
         margin: 0;
         gap: 16px;
-      }
-
-      .contact__links {
-        gap: 4px;
       }
 
       .knowledge__links {
@@ -625,11 +656,11 @@
 
       .project__desc p {
         margin: 0;
-        white-space: nowrap;
+        white-space: normal;
       }
 
       .project__desc p + p {
-        margin-top: 8px;
+        margin-top: 0.625em;
       }
 
       .intro__p,
@@ -651,7 +682,7 @@
 
       .hover-cta.is-see,
       .hover-cta.is-soon {
-        height: calc(22.4px * var(--page-zoom, 1));
+        height: calc(21px * var(--page-zoom, 1));
       }
 
       .lang-toggle {
@@ -676,7 +707,7 @@
     @media (min-width: 901px) {
       .sidebar {
         order: 2;
-        flex: 0 0 max(366px, calc((100% + 30px) / 3 - 39px));
+        flex: 0 0 max(366px, calc((100% + 27px) / 3 - 24px));
       }
 
     }
@@ -1005,7 +1036,7 @@
       }
 
       body {
-        font-size: min(1rem, 16px);
+        font-size: 16px;
       }
 
       :not(.knowledge__link) > br {
@@ -1153,10 +1184,6 @@
         max-width: none;
       }
 
-      .intro__p + .intro__p {
-        margin-top: 0.5rem;
-      }
-
       .divider {
         margin-top: 0.75rem;
       }
@@ -1186,10 +1213,6 @@
         color: var(--color-accent);
       }
 
-      .contact__links {
-        gap: 0.25rem;
-      }
-
       .knowledge {
         gap: 0.75rem;
         margin-top: 0;
@@ -1200,6 +1223,7 @@
       }
 
       .knowledge__item {
+        padding-left: 3.0625rem;
       }
 
       .knowledge__link {
@@ -1259,7 +1283,7 @@
       }
 
       .project__desc-p--mobile + .project__desc-p--mobile {
-        margin-top: 0.5rem;
+        margin-top: 0.625em;
       }
 
       .project__see {
@@ -1328,7 +1352,7 @@
         overflow: hidden;
         padding: 0.9375rem 1.25rem;
         border: none;
-        font-size: 1rem;
+        font-size: inherit;
         background: var(--color-pink);
         color: var(--color-sage-deep);
         white-space: nowrap;
@@ -2128,9 +2152,10 @@
     <div class="intro">
 
       <div class="intro__block">
-        <p class="intro__p" data-en="Hi! I'm a brand designer with over &lt;br&gt;8 years in visual product identity. I look &lt;br&gt;for meaning and form, and build a flexible &lt;br&gt;system." data-ru="Привет! Я &lt;span class=&quot;nobr&quot;&gt;бренд-дизайнер&lt;/span&gt;, больше 8 лет &lt;br&gt;работаю с визуальной айдентикой продукта. &lt;br&gt;Ищу смыслы, форму, строю гибкую систему.">Привет! Я <span class="nobr">бренд-дизайнер</span>, больше 8 лет <br>работаю с визуальной айдентикой продукта. <br>Ищу смыслы, форму, строю гибкую систему.</p>
-        <p class="intro__p" data-en="I'll develop a creative concept and carry it &lt;br&gt;through to full execution at every touchpoint. &lt;br&gt;I'll take on all the visuals at launch &lt;br&gt;or relaunch. I'll bring order to design &lt;br&gt;processes and guidelines and adapt &lt;br&gt;communication for different channels." data-ru="Разработаю креативную концепцию &lt;br&gt;и доведу её до полной реализации в каждой &lt;br&gt;точке контакта. Возьму на себя весь визуал &lt;br&gt;на старте или при перезапуске. &lt;br class=&quot;br-narrow&quot;&gt;Наведу порядок &lt;br class=&quot;br-wide&quot;&gt;в &lt;span class=&quot;nobr&quot;&gt;дизайн-процессах&lt;/span&gt; &lt;br class=&quot;br-narrow&quot;&gt;и гайдах, адаптирую &lt;br class=&quot;br-wide&quot;&gt;коммуникацию &lt;br class=&quot;br-narrow&quot;&gt;для разных каналов.">Разработаю креативную концепцию <br>и доведу её до полной реализации в каждой <br>точке контакта. Возьму на себя весь визуал <br>на старте или при перезапуске. <br class="br-narrow">Наведу порядок <br class="br-wide">в <span class="nobr">дизайн-процессах</span> <br class="br-narrow">и гайдах, адаптирую <br class="br-wide">коммуникацию <br class="br-narrow">для разных каналов.</p>
-        <p class="intro__p" data-en="I lead projects on my own or strengthen your &lt;br&gt;team. I get up to speed fast, work predictably &lt;br&gt;and never disappear. Feel free to reach out, &lt;br&gt;I'd love to meet you." data-ru="Веду проект самостоятельно или усиливаю &lt;br&gt;вашу команду. Быстро подключаюсь, &lt;br class=&quot;br-narrow&quot;&gt;работаю &lt;br class=&quot;br-wide&quot;&gt;предсказуемо, не пропадаю. &lt;br class=&quot;br-narrow&quot;&gt;Пишите, буду рада &lt;br class=&quot;br-wide&quot;&gt;познакомиться.">Веду проект самостоятельно или усиливаю <br>вашу команду. Быстро подключаюсь, <br class="br-narrow">работаю <br class="br-wide">предсказуемо, не пропадаю. <br class="br-narrow">Пишите, буду рада <br class="br-wide">познакомиться.</p>
+        <p class="intro__p" data-en="Hi! I'm a brand designer with over &lt;br&gt;8 years in visual product identity. I look &lt;br&gt;for meaning and form, and build a flexible &lt;br&gt;system." data-ru="Привет! Я &lt;span class=&quot;nobr&quot;&gt;бренд-дизайнер&lt;/span&gt;. Больше восьми лет &lt;br class=&quot;bio-break&quot;&gt;работаю с визуальной айдентикой. Сотрудничала &lt;br class=&quot;bio-break&quot;&gt;с ведущими дизайн-студиями России. Создавала &lt;br class=&quot;bio-break&quot;&gt;концепции для крупных брендов из самых &lt;br class=&quot;bio-break&quot;&gt;разных сфер, от технологий до ретейла.">Привет! Я <span class="nobr">бренд-дизайнер</span>. Больше восьми лет <br class="bio-break">работаю с визуальной айдентикой. Сотрудничала <br class="bio-break">с ведущими дизайн-студиями России. Создавала <br class="bio-break">концепции для крупных брендов из самых <br class="bio-break">разных сфер, от технологий до ретейла.</p>
+        <p class="intro__p" data-en="I'll develop a creative concept and carry it &lt;br&gt;through to full execution at every touchpoint. &lt;br&gt;I'll take on all the visuals at launch &lt;br&gt;or relaunch. I'll bring order to design &lt;br&gt;processes and guidelines and adapt &lt;br&gt;communication for different channels." data-ru="Разработаю креативную концепцию и доведу &lt;br class=&quot;bio-break&quot;&gt;&lt;span class=&quot;intro__phrase&quot;&gt;её до полной реализации&lt;/span&gt; в каждой точке контакта. &lt;br class=&quot;bio-break&quot;&gt;&lt;span class=&quot;intro__phrase&quot;&gt;Возьму на себя&lt;/span&gt; всю визуальную часть бренда &lt;br class=&quot;bio-break&quot;&gt;на старте &lt;span class=&quot;intro__phrase&quot;&gt;или при перезапуске&lt;/span&gt;. Наведу порядок &lt;br class=&quot;bio-break&quot;&gt;в дизайн-процессах и гайдах, адаптирую &lt;br class=&quot;bio-break&quot;&gt;коммуникацию для разных каналов и носителей.">Разработаю креативную концепцию и доведу <br class="bio-break"><span class="intro__phrase">её до полной реализации</span> в каждой точке контакта. <br class="bio-break"><span class="intro__phrase">Возьму на себя</span> всю визуальную часть бренда <br class="bio-break">на старте <span class="intro__phrase">или при перезапуске</span>. Наведу порядок <br class="bio-break">в дизайн-процессах и гайдах, адаптирую <br class="bio-break">коммуникацию для разных каналов и носителей.</p>
+        <p class="intro__p" data-en="I lead projects on my own or strengthen your &lt;br&gt;team. I get up to speed fast, work predictably &lt;br&gt;and never disappear." data-ru="Работаю не на вас, а вместе с вами. Ценю живой &lt;br class=&quot;bio-break&quot;&gt;диалог, взаимное уважение, прозрачность и доверие &lt;br class=&quot;bio-break&quot;&gt;к профессионализму друг друга. Классно, когда &lt;br class=&quot;bio-break&quot;&gt;из одного проекта вырастают долгосрочные &lt;br class=&quot;bio-break&quot;&gt;партнёрские отношения. Быстро подключаюсь, &lt;br class=&quot;bio-break&quot;&gt;соблюдаю договорённости, не пропадаю.">Работаю не на вас, а вместе с вами. Ценю живой <br class="bio-break">диалог, взаимное уважение, прозрачность и доверие <br class="bio-break">к профессионализму друг друга. Классно, когда <br class="bio-break">из одного проекта вырастают долгосрочные <br class="bio-break">партнёрские отношения. Быстро подключаюсь, <br class="bio-break">соблюдаю договорённости, не пропадаю.</p>
+        <p class="intro__p" data-en="Feel free to reach out, &lt;br&gt;I'd love to meet you." data-ru="Пишите, буду рада познакомиться. &amp;lt;3">Пишите, буду рада познакомиться. &lt;3</p>
       </div>
 
       <div class="squiggle" aria-hidden="true">
@@ -2140,11 +2165,12 @@
       </div>
 
       <div class="knowledge">
-        <p class="knowledge__title" data-en="I also share what I know:" data-ru="А ещё я делюсь знаниями:">А ещё я делюсь знаниями:</p>
+        <p class="knowledge__title" data-en="I also write about design and technology:" data-ru="А ещё пишу о дизайне и технологиях:">А ещё пишу о дизайне и технологиях:</p>
         <div class="knowledge__links">
           <p class="knowledge__item"><a href="https://skillbox.ru/media/design/neyroseti-slop-ili-top-kak-ispolzuyut-ii-v-brend-dizayne/" class="knowledge__link" target="_blank" rel="noopener" data-en="Neural networks: slop or top? &lt;br&gt;How AI is used in brand design" data-ru="Нейросети — слоп или топ? &lt;br&gt;Как используют ИИ в бренд-дизайне">Нейросети — слоп или топ? <br>Как используют ИИ в бренд-дизайне</a></p>
           <p class="knowledge__item"><a href="https://skillbox.ru/media/design/ii-v-photoshop-kak-novye-funkcii-uproschayut-rabotu-dizaynera/" class="knowledge__link" target="_blank" rel="noopener" data-en="AI in Photoshop: how new features &lt;br&gt;make a designer's work easier" data-ru="ИИ в Photoshop: как новые функции &lt;br&gt;упрощают работу дизайнера">ИИ в Photoshop: как новые функции <br>упрощают работу дизайнера</a></p>
           <p class="knowledge__item"><a href="https://skillbox.ru/media/design/neyroset-seedance-dlya-generacii-video-kak-poluchit-kachestvennyy-rezultat/" class="knowledge__link" target="_blank" rel="noopener" data-en="The Seedance neural network for video generation: &lt;br&gt;how to get quality results" data-ru="Нейросеть Seedance для генерации видео: &lt;br&gt;как получить качественный результат">Нейросеть Seedance для генерации видео: <br>как получить качественный результат</a></p>
+          <p class="knowledge__item"><a href="https://skillbox.ru/media/design/chto-takoe-nodovaya-sistema-v-ii-i-kak-ee-mozhno-ispolzovat-dizayneram/" class="knowledge__link" target="_blank" rel="noopener" data-en="What is a node system &lt;br&gt;in AI builders?" data-ru="Что такое нодовая система &lt;br&gt;в ИИ-конструкторах">Что такое нодовая система <br>в ИИ-конструкторах</a></p>
         </div>
       </div>
 
@@ -2152,8 +2178,8 @@
 
       <div class="contact">
         <div class="contact__links">
-          <a href="https://t.me/Ivanvika" target="_blank" rel="noopener" data-en="Telegram" data-ru="Написать мне">Написать мне</a>
-          <a href="mailto:vknkta@yandex.ru" data-en="Email" data-ru="Почта">Почта</a>
+          <span><span data-en="Message me on" data-ru="Пишите мне в">Пишите мне в</span> <a href="https://t.me/Ivanvika" target="_blank" rel="noopener" data-en="Telegram" data-ru="Телеграм">Телеграм</a></span>
+          <span><span data-en="or email" data-ru="или на почту">или на почту</span> <a href="mailto:vknkta@yandex.ru">vknkta@yandex.ru</a></span>
         </div>
         <button type="button" class="lang-toggle" id="langToggle" hidden data-en="Read in Russian" data-ru="Читать на английском">Читать на английском</button>
       </div>
