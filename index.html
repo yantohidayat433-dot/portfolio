@@ -71,8 +71,8 @@
     body {
       margin: 0;
       padding: 0;
-      font-size: calc(16px / var(--page-zoom, 1));
-      line-height: 1.375;
+      font-size: calc(15.5px / var(--page-zoom, 1));
+      line-height: calc(21.5 / 15.5);
       background: var(--color-white);
       color: var(--color-ink);
       font-family: var(--font-serif);
@@ -231,28 +231,25 @@
       .intro__phrase {white-space: nowrap}
     }
 
-    @media (min-width: 1400px) and (max-width: 1415px) {
-      .intro__block .intro__p.intro__partnership {letter-spacing: -0.06px}
-    }
-
-    @media (min-width: 1400px) {
-      .intro .intro__block .intro__p br.bio-break {display: inline}
-    }
-
     .intro .intro__block,
     .intro__block .intro__p {
       width: 100%;
       max-width: none;
-      font-size: calc(16px / var(--page-zoom, 1));
-      line-height: 1.375;
+      font-size: calc(15.5px / var(--page-zoom, 1));
+      line-height: calc(21.5 / 15.5);
       letter-spacing: normal;
-      text-wrap: wrap;
+      text-wrap: balance;
     }
-    .intro__block .intro__p + .intro__p {margin-top: 0.625em}
+    .intro__block .intro__p + .intro__p {margin-top: calc(10 / 15.5 * 1em)}
     .intro__block .intro__p br {display: none}
 
     @media (min-width: 901px) {
       .intro .intro__block {max-width: calc(100vw / 3 - 30px)}
+    }
+
+    @media (min-width: 1416px) {
+      .intro__block .intro__p {text-wrap: wrap}
+      .intro__block .intro__p br.bio-break {display: inline}
     }
 
     .intro__block .intro__p:empty {display:none}
@@ -294,6 +291,8 @@
         background-color 0.15s ease,
         opacity 0.15s ease;
     }
+
+    .contact__links a[href^="mailto:"] {display: block}
 
     @media (prefers-reduced-motion: reduce) {
       .contact__links a {
@@ -472,8 +471,8 @@
     }
 
     .hover-cta__label {
-      font-size: 16px;
-      line-height: 1.375;
+      font-size: 15.5px;
+      line-height: calc(21.5 / 15.5);
       white-space: nowrap;
     }
 
@@ -660,7 +659,7 @@
       }
 
       .project__desc p + p {
-        margin-top: 0.625em;
+        margin-top: calc(10 / 15.5 * 1em);
       }
 
       .intro__p,
@@ -1022,7 +1021,7 @@
       }
 
       body {
-        font-size: 16px;
+        font-size: 15.5px;
       }
 
       :not(.knowledge__link) > br {
@@ -1250,7 +1249,7 @@
       }
 
       .project__desc-p--mobile + .project__desc-p--mobile {
-        margin-top: 0.625em;
+        margin-top: calc(10 / 15.5 * 1em);
       }
 
       .project__see {
@@ -2115,9 +2114,9 @@
     <div class="intro">
 
       <div class="intro__block">
-        <p class="intro__p">Привет! Я <span class="nobr">бренд-дизайнер</span>. Больше восьми лет <br class="bio-break">работаю с визуальной айдентикой. Сотрудничала <br class="bio-break">с ведущими дизайн-студиями России. Создавала <br class="bio-break">концепции для крупных брендов из самых <br class="bio-break">разных сфер, от технологий до ретейла.</p>
-        <p class="intro__p">Разработаю креативную концепцию и доведу её до реализации. Возьму на себя всю визуальную часть бренда на старте, при перезапуске или когда нужно слегка освежить то, что уже есть. Выстрою визуальную систему, наведу порядок в дизайн-процессах и гайдах. Помогу с поддержкой после запуска.</p>
-        <p class="intro__p intro__partnership">Работаю не на вас, а вместе с вами. Ценю живой <br class="bio-break">диалог, взаимное уважение, прозрачность и доверие <br class="bio-break">к профессионализму друг друга. Мне важно строить <br class="bio-break">долгосрочные партнёрские отношения, в которых <br class="bio-break">нам будет спокойно и приятно работать над <br class="bio-break">проектами.</p>
+        <p class="intro__p">Привет! Я <span class="nobr">бренд-дизайнер</span>. Больше восьми лет <br class="bio-break">работаю с визуальной айдентикой. Сотрудничала <br class="bio-break">с ведущими дизайн-студиями России. Создавала <br class="bio-break">концепции для крупных брендов из самых разных <br class="bio-break">сфер, от технологий до ретейла.</p>
+        <p class="intro__p">Разработаю креативную концепцию и доведу её <br class="bio-break">до реализации. Возьму на себя всю визуальную часть <br class="bio-break">бренда на старте, при перезапуске или когда нужно <br class="bio-break">слегка освежить то, что уже есть. Выстрою визуальную <br class="bio-break">систему, наведу порядок в дизайн-процессах и гайдах. <br class="bio-break">Помогу с поддержкой после запуска.</p>
+        <p class="intro__p intro__partnership">Работаю не на вас, а вместе с вами. Ценю живой <br class="bio-break">диалог, взаимное уважение, прозрачность и доверие <br class="bio-break">к профессионализму друг друга. Мне важно строить <br class="bio-break">долгосрочные партнёрские отношения, в которых нам <br class="bio-break">будет спокойно и приятно работать над проектами.</p>
         <p class="intro__p">Пишите, буду рада познакомиться. &lt;3</p>
       </div>
 
@@ -2128,7 +2127,7 @@
       </div>
 
       <div class="knowledge">
-        <p class="knowledge__title">А ещё пишу о дизайне и технологиях:</p>
+        <p class="knowledge__title">Делюсь знаниями о дизайне и технологиях:</p>
         <div class="knowledge__links">
           <p class="knowledge__item"><a href="https://skillbox.ru/media/design/neyroseti-slop-ili-top-kak-ispolzuyut-ii-v-brend-dizayne/" class="knowledge__link" target="_blank" rel="noopener">Нейросети — слоп или топ? <br>Как используют ИИ в бренд-дизайне</a></p>
           <p class="knowledge__item"><a href="https://skillbox.ru/media/design/ii-v-photoshop-kak-novye-funkcii-uproschayut-rabotu-dizaynera/" class="knowledge__link" target="_blank" rel="noopener">ИИ в Photoshop: как новые функции <br>упрощают работу дизайнера</a></p>
