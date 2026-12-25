@@ -146,7 +146,7 @@
       padding: 0 12px 0 15px;
     }
 
-    /* ---------- Sidebar: logo, bio, articles, contacts, language toggle ---------- */
+    /* ---------- Sidebar: logo, bio, articles, contacts ---------- */
 
     .sidebar {
       height: 100%;
@@ -217,10 +217,6 @@
       padding-top: 12px;
     }
 
-    .lang-toggle[hidden],
-    .project[hidden] {
-      display: none !important;
-    }
 
     .knowledge__item {
       white-space: normal;
@@ -685,20 +681,6 @@
         height: calc(21px * var(--page-zoom, 1));
       }
 
-      .lang-toggle {
-        appearance: none;
-        border: none;
-        padding: 0;
-        width: fit-content;
-        color: var(--color-muted);
-        background-color: var(--color-plate);
-        cursor: pointer;
-        text-align: left;
-        transition:
-          color 0.15s ease,
-          background-color 0.15s ease,
-          opacity 0.15s ease;
-      }
 
     }
 
@@ -1193,25 +1175,7 @@
         margin-top: 0.25rem;
       }
 
-      .lang-toggle {
-        appearance: none;
-        border: none;
-        padding: 0;
-        margin-top: 1rem;
-        background: none;
-        font: inherit;
-        cursor: pointer;
-        text-align: left;
-        width: fit-content;
-        display: inline-block;
-        color: var(--color-muted);
-        background-color: var(--color-plate);
-        -webkit-tap-highlight-color: transparent;
-      }
 
-      .lang-toggle:active {
-        color: var(--color-accent);
-      }
 
       .knowledge {
         gap: 0.75rem;
@@ -1258,8 +1222,7 @@
 
       .intro__p,
       .project__badge,
-      .project__desc-p--mobile,
-      .lang-toggle {
+      .project__desc-p--mobile {
         transition: opacity 0.15s ease;
       }
 
@@ -1399,10 +1362,6 @@
         opacity: 1;
       }
 
-      .lang-fade {
-        display: inline-block;
-        transition: opacity 0.15s ease;
-      }
 
       .case__media:not(.carousel__cell) {
         height: var(--mh, auto) !important;
@@ -2128,8 +2087,8 @@
   </div>
 
   <button type="button" class="mobile-about-toggle" data-about-toggle>
-    <span class="mobile-about-toggle__open"><span class="lang-fade" data-lang-en="Read about me" data-lang-ru="Почитать обо мне">Почитать обо мне</span></span>
-    <span class="mobile-about-toggle__close"><span class="lang-fade" data-lang-en="Okay, back to the work" data-lang-ru="Окей, вернёмся к работам">Окей, вернёмся к работам</span></span>
+    <span class="mobile-about-toggle__open">Почитать обо мне</span>
+    <span class="mobile-about-toggle__close">Окей, вернёмся к работам</span>
   </button>
 
   <aside class="sidebar" id="mobile-about-sheet">
@@ -2152,10 +2111,10 @@
     <div class="intro">
 
       <div class="intro__block">
-        <p class="intro__p" data-en="Hi! I'm a brand designer with over &lt;br&gt;8 years in visual product identity. I look &lt;br&gt;for meaning and form, and build a flexible &lt;br&gt;system." data-ru="Привет! Я &lt;span class=&quot;nobr&quot;&gt;бренд-дизайнер&lt;/span&gt;. Больше восьми лет &lt;br class=&quot;bio-break&quot;&gt;работаю с визуальной айдентикой. Сотрудничала &lt;br class=&quot;bio-break&quot;&gt;с ведущими дизайн-студиями России. Создавала &lt;br class=&quot;bio-break&quot;&gt;концепции для крупных брендов из самых &lt;br class=&quot;bio-break&quot;&gt;разных сфер, от технологий до ретейла.">Привет! Я <span class="nobr">бренд-дизайнер</span>. Больше восьми лет <br class="bio-break">работаю с визуальной айдентикой. Сотрудничала <br class="bio-break">с ведущими дизайн-студиями России. Создавала <br class="bio-break">концепции для крупных брендов из самых <br class="bio-break">разных сфер, от технологий до ретейла.</p>
-        <p class="intro__p" data-en="I'll develop a creative concept and carry it &lt;br&gt;through to full execution at every touchpoint. &lt;br&gt;I'll take on all the visuals at launch &lt;br&gt;or relaunch. I'll bring order to design &lt;br&gt;processes and guidelines and adapt &lt;br&gt;communication for different channels." data-ru="Разработаю креативную концепцию и доведу &lt;br class=&quot;bio-break&quot;&gt;&lt;span class=&quot;intro__phrase&quot;&gt;её до полной реализации&lt;/span&gt; в каждой точке контакта. &lt;br class=&quot;bio-break&quot;&gt;&lt;span class=&quot;intro__phrase&quot;&gt;Возьму на себя&lt;/span&gt; всю визуальную часть бренда &lt;br class=&quot;bio-break&quot;&gt;на старте &lt;span class=&quot;intro__phrase&quot;&gt;или при перезапуске&lt;/span&gt;. Наведу порядок &lt;br class=&quot;bio-break&quot;&gt;в дизайн-процессах и гайдах, адаптирую &lt;br class=&quot;bio-break&quot;&gt;коммуникацию для разных каналов и носителей.">Разработаю креативную концепцию и доведу <br class="bio-break"><span class="intro__phrase">её до полной реализации</span> в каждой точке контакта. <br class="bio-break"><span class="intro__phrase">Возьму на себя</span> всю визуальную часть бренда <br class="bio-break">на старте <span class="intro__phrase">или при перезапуске</span>. Наведу порядок <br class="bio-break">в дизайн-процессах и гайдах, адаптирую <br class="bio-break">коммуникацию для разных каналов и носителей.</p>
-        <p class="intro__p" data-en="I lead projects on my own or strengthen your &lt;br&gt;team. I get up to speed fast, work predictably &lt;br&gt;and never disappear." data-ru="Работаю не на вас, а вместе с вами. Ценю живой &lt;br class=&quot;bio-break&quot;&gt;диалог, взаимное уважение, прозрачность и доверие &lt;br class=&quot;bio-break&quot;&gt;к профессионализму друг друга. Мне важно &lt;br class=&quot;bio-break&quot;&gt;выстраивать долгосрочные партнёрские &lt;br class=&quot;bio-break&quot;&gt;отношения. Быстро подключаюсь, соблюдаю &lt;br class=&quot;bio-break&quot;&gt;договорённости, не пропадаю.">Работаю не на вас, а вместе с вами. Ценю живой <br class="bio-break">диалог, взаимное уважение, прозрачность и доверие <br class="bio-break">к профессионализму друг друга. Мне важно <br class="bio-break">выстраивать долгосрочные партнёрские <br class="bio-break">отношения. Быстро подключаюсь, соблюдаю <br class="bio-break">договорённости, не пропадаю.</p>
-        <p class="intro__p" data-en="Feel free to reach out, &lt;br&gt;I'd love to meet you." data-ru="Пишите, буду рада познакомиться. &amp;lt;3">Пишите, буду рада познакомиться. &lt;3</p>
+        <p class="intro__p">Привет! Я <span class="nobr">бренд-дизайнер</span>. Больше восьми лет <br class="bio-break">работаю с визуальной айдентикой. Сотрудничала <br class="bio-break">с ведущими дизайн-студиями России. Создавала <br class="bio-break">концепции для крупных брендов из самых <br class="bio-break">разных сфер, от технологий до ретейла.</p>
+        <p class="intro__p">Разработаю креативную концепцию и доведу <br class="bio-break"><span class="intro__phrase">её до полной реализации</span> в каждой точке контакта. <br class="bio-break"><span class="intro__phrase">Возьму на себя</span> всю визуальную часть бренда <br class="bio-break">на старте <span class="intro__phrase">или при перезапуске</span>. Наведу порядок <br class="bio-break">в дизайн-процессах и гайдах, адаптирую <br class="bio-break">коммуникацию для разных каналов и носителей.</p>
+        <p class="intro__p">Работаю не на вас, а вместе с вами. Ценю живой <br class="bio-break">диалог, взаимное уважение, прозрачность <br class="bio-break">и доверие к профессионализму друг друга. <br class="bio-break">Мне важно выстраивать долгосрочные <br class="bio-break">партнёрские отношения. Быстро подключаюсь, <br class="bio-break">соблюдаю договорённости, не пропадаю.</p>
+        <p class="intro__p">Пишите, буду рада познакомиться. &lt;3</p>
       </div>
 
       <div class="squiggle" aria-hidden="true">
@@ -2165,12 +2124,12 @@
       </div>
 
       <div class="knowledge">
-        <p class="knowledge__title" data-en="I also write about design and technology:" data-ru="А ещё пишу о дизайне и технологиях:">А ещё пишу о дизайне и технологиях:</p>
+        <p class="knowledge__title">А ещё пишу о дизайне и технологиях:</p>
         <div class="knowledge__links">
-          <p class="knowledge__item"><a href="https://skillbox.ru/media/design/neyroseti-slop-ili-top-kak-ispolzuyut-ii-v-brend-dizayne/" class="knowledge__link" target="_blank" rel="noopener" data-en="Neural networks: slop or top? &lt;br&gt;How AI is used in brand design" data-ru="Нейросети — слоп или топ? &lt;br&gt;Как используют ИИ в бренд-дизайне">Нейросети — слоп или топ? <br>Как используют ИИ в бренд-дизайне</a></p>
-          <p class="knowledge__item"><a href="https://skillbox.ru/media/design/ii-v-photoshop-kak-novye-funkcii-uproschayut-rabotu-dizaynera/" class="knowledge__link" target="_blank" rel="noopener" data-en="AI in Photoshop: how new features &lt;br&gt;make a designer's work easier" data-ru="ИИ в Photoshop: как новые функции &lt;br&gt;упрощают работу дизайнера">ИИ в Photoshop: как новые функции <br>упрощают работу дизайнера</a></p>
-          <p class="knowledge__item"><a href="https://skillbox.ru/media/design/neyroset-seedance-dlya-generacii-video-kak-poluchit-kachestvennyy-rezultat/" class="knowledge__link" target="_blank" rel="noopener" data-en="The Seedance neural network for video generation: &lt;br&gt;how to get quality results" data-ru="Нейросеть Seedance для генерации видео: &lt;br&gt;как получить качественный результат">Нейросеть Seedance для генерации видео: <br>как получить качественный результат</a></p>
-          <p class="knowledge__item"><a href="https://skillbox.ru/media/design/chto-takoe-nodovaya-sistema-v-ii-i-kak-ee-mozhno-ispolzovat-dizayneram/" class="knowledge__link" target="_blank" rel="noopener" data-en="What is a node system &lt;br&gt;in AI builders?" data-ru="Что такое нодовая система &lt;br&gt;в ИИ-конструкторах">Что такое нодовая система <br>в ИИ-конструкторах</a></p>
+          <p class="knowledge__item"><a href="https://skillbox.ru/media/design/neyroseti-slop-ili-top-kak-ispolzuyut-ii-v-brend-dizayne/" class="knowledge__link" target="_blank" rel="noopener">Нейросети — слоп или топ? <br>Как используют ИИ в бренд-дизайне</a></p>
+          <p class="knowledge__item"><a href="https://skillbox.ru/media/design/ii-v-photoshop-kak-novye-funkcii-uproschayut-rabotu-dizaynera/" class="knowledge__link" target="_blank" rel="noopener">ИИ в Photoshop: как новые функции <br>упрощают работу дизайнера</a></p>
+          <p class="knowledge__item"><a href="https://skillbox.ru/media/design/neyroset-seedance-dlya-generacii-video-kak-poluchit-kachestvennyy-rezultat/" class="knowledge__link" target="_blank" rel="noopener">Нейросеть Seedance для генерации видео: <br>как получить качественный результат</a></p>
+          <p class="knowledge__item"><a href="https://skillbox.ru/media/design/chto-takoe-nodovaya-sistema-v-ii-i-kak-ee-mozhno-ispolzovat-dizayneram/" class="knowledge__link" target="_blank" rel="noopener">Что такое нодовая система <br>в ИИ-конструкторах</a></p>
         </div>
       </div>
 
@@ -2178,10 +2137,9 @@
 
       <div class="contact">
         <div class="contact__links">
-          <span><span data-en="Message me on" data-ru="Пишите мне в">Пишите мне в</span> <a href="https://t.me/Ivanvika" target="_blank" rel="noopener" data-en="Telegram" data-ru="Телеграм">Телеграм</a></span>
-          <span><span data-en="or email" data-ru="или на почту">или на почту</span> <a href="mailto:vknkta@yandex.ru">vknkta@yandex.ru</a></span>
+          <span><span>Пишите мне в</span> <a href="https://t.me/Ivanvika" target="_blank" rel="noopener">Телеграм</a></span>
+          <span><span>или на почту</span> <a href="mailto:vknkta@yandex.ru">vknkta@yandex.ru</a></span>
         </div>
-        <button type="button" class="lang-toggle" id="langToggle" hidden data-en="Read in Russian" data-ru="Читать на английском">Читать на английском</button>
       </div>
 
     </div>
@@ -2190,7 +2148,7 @@
   <main class="projects">
 
     <article class="project">
-      <div class="project__carousel" role="button" tabindex="0" aria-label="Vocamate AI: изображения, стрелки листают" data-cursor-label="1/13" data-cursor-label-en="1/13" data-cursor-label-ru="1/13" data-cursor-kind="see">
+      <div class="project__carousel" role="button" tabindex="0" aria-label="Vocamate AI: изображения, стрелки листают" data-cursor-label="1/13" data-cursor-kind="see">
         <div class="carousel__track">
           <div class="carousel__slide"><div class="carousel__cell carousel__cell--video carousel__cell--hero"><video autoplay muted loop playsinline preload="auto" poster="images/grid-01.webp" data-poster-desktop="images/grid-01.webp" data-poster-mobile="images/vocamate-m01.webp?v=2"><source src="videos/vocamate-m01.mp4" media="(max-width: 700px)" type="video/mp4" /><source src="videos/grid-video-01.mp4?v=2" type="video/mp4" /></video></div></div>
           <div class="carousel__slide carousel__slide--desktop"><div class="carousel__cell"><img data-src="images/vocamate-s02.webp?v=2" data-srcset="images/vocamate-s02-1077.webp?v=2 1077w, images/vocamate-s02.webp?v=2 1920w" sizes="(max-width: 700px) 200vw, 959px" alt="Vocamate AI" loading="lazy" decoding="async"></div></div>
@@ -2222,21 +2180,21 @@
       </div>
       <div class="project__row">
         <h2 class="project__title">
-          <a class="project__badge" href="https://www.behance.net/gallery/235073919/Vocamate-AI-Brand-Identity-Website" target="_blank" rel="noopener noreferrer" data-en="&lt;span class=&quot;project__badge-title&quot;&gt;Vocamate AI&lt;/span&gt;" data-ru="&lt;span class=&quot;project__badge-title&quot;&gt;Vocamate AI&lt;/span&gt;"><span class="project__badge-title">Vocamate AI</span></a>
+          <a class="project__badge" href="https://www.behance.net/gallery/235073919/Vocamate-AI-Brand-Identity-Website" target="_blank" rel="noopener noreferrer"><span class="project__badge-title">Vocamate AI</span></a>
         </h2>
         <div class="project__desc">
- <p data-en="Vocamate is a platform for building AI bots and automating &lt;br&gt;complex business processes." data-ru="Vocamate AI — платформа для создания ИИ-ботов &lt;br&gt;и комплексной автоматизации бизнес-процессов.">Vocamate AI — платформа для создания ИИ-ботов <br>и комплексной автоматизации бизнес-процессов.</p>
- <p data-en="Developed the logo and identity, contributed to the voice assistant's &lt;br&gt;design, and brought in specialists to create a range &lt;br&gt;of touchpoints from icons to merch." data-ru="Разработала логотип и айдентику, привлекала специалистов &lt;br&gt;при создании разных носителей от иконок до мерча. Участвовала &lt;br&gt;в разработке дизайна для голосового помощника.">Разработала логотип и айдентику, привлекала специалистов <br>при создании разных носителей от иконок до мерча. Участвовала <br>в разработке дизайна для голосового помощника.</p>
- <p class="project__desc-p--mobile" data-en="Vocamate is a platform for building AI bots &lt;br&gt;and automating complex business processes." data-ru="Vocamate AI — платформа для создания &lt;br&gt;ИИ-ботов и комплексной автоматизации &lt;br&gt;бизнес-процессов.">Vocamate AI — платформа для создания <br>ИИ-ботов и комплексной автоматизации <br>бизнес-процессов.</p>
- <p class="project__desc-p--mobile" data-en="Developed the logo and identity, contributed &lt;br&gt;to the voice assistant's design, and brought &lt;br&gt;in specialists to create a range of touchpoints &lt;br&gt;from icons to merch." data-ru="Разработала логотип и айдентику, &lt;br&gt;привлекала специалистов при создании &lt;br&gt;разных носителей от иконок до мерча. &lt;br&gt;Участвовала в разработке дизайна &lt;br&gt;для голосового помощника.">Разработала логотип и айдентику, <br>привлекала специалистов при создании <br>разных носителей от иконок до мерча. <br>Участвовала в разработке дизайна <br>для голосового помощника.</p>
-          <a class="project__see" href="https://www.behance.net/gallery/235073919/Vocamate-AI-Brand-Identity-Website" target="_blank" rel="noopener noreferrer" data-en="See Project &lt;span class=&quot;project__see-arrow&quot;&gt;→&lt;/span&gt;" data-ru="Смотреть &lt;span class=&quot;project__see-arrow&quot;&gt;→&lt;/span&gt;">Смотреть <span class="project__see-arrow">→</span></a>
+ <p>Vocamate AI — платформа для создания ИИ-ботов <br>и комплексной автоматизации бизнес-процессов.</p>
+ <p>Разработала логотип и айдентику, привлекала специалистов <br>при создании разных носителей от иконок до мерча. Участвовала <br>в разработке дизайна для голосового помощника.</p>
+ <p class="project__desc-p--mobile">Vocamate AI — платформа для создания <br>ИИ-ботов и комплексной автоматизации <br>бизнес-процессов.</p>
+ <p class="project__desc-p--mobile">Разработала логотип и айдентику, <br>привлекала специалистов при создании <br>разных носителей от иконок до мерча. <br>Участвовала в разработке дизайна <br>для голосового помощника.</p>
+          <a class="project__see" href="https://www.behance.net/gallery/235073919/Vocamate-AI-Brand-Identity-Website" target="_blank" rel="noopener noreferrer">Смотреть <span class="project__see-arrow">→</span></a>
         </div>
       </div>
       <hr class="project__divider" />
     </article>
 
     <article class="project">
-      <div class="project__carousel" role="button" tabindex="0" aria-label="Rovno Home: изображения, стрелки листают" data-cursor-label="1/2" data-cursor-label-en="1/2" data-cursor-label-ru="1/2" data-cursor-kind="see">
+      <div class="project__carousel" role="button" tabindex="0" aria-label="Rovno Home: изображения, стрелки листают" data-cursor-label="1/2" data-cursor-kind="see">
         <div class="carousel__track">
           <div class="carousel__slide carousel__slide--desktop"><div class="carousel__cell"><img data-src="images/cover-08.webp?v=3" data-srcset="images/cover-08-1077.webp?v=3 1077w, images/cover-08.webp?v=3 1920w" sizes="(max-width: 900px) 100vw, 959px" alt="Rovno Home" loading="lazy" decoding="async"></div></div>
           <div class="carousel__slide carousel__slide--phone"><div class="carousel__cell"><img data-src="images/cover-08-m.webp?v=2" alt="Rovno Home" loading="lazy" decoding="async"></div></div>
@@ -2260,21 +2218,21 @@
       </div>
       <div class="project__row">
         <h2 class="project__title">
-          <span class="project__badge" data-en="&lt;span class=&quot;project__badge-title&quot;&gt;Rovno Home&lt;/span&gt;" data-ru="&lt;span class=&quot;project__badge-title&quot;&gt;Rovno Home&lt;/span&gt;"><span class="project__badge-title">Rovno Home</span></span>
+          <span class="project__badge"><span class="project__badge-title">Rovno Home</span></span>
         </h2>
         <div class="project__desc">
- <p data-en="Rovno Home crafts custom textiles for apartments, &lt;br&gt;private homes, restaurants, and hotels." data-ru="Rovno Home создаёт текстиль на заказ для квартир, &lt;br&gt;частных домов, ресторанов и гостиниц.">Rovno Home создаёт текстиль на заказ для квартир, <br>частных домов, ресторанов и гостиниц.</p>
- <p data-en="Shaped the visual identity from the logo down to the &lt;br&gt;packaging, keeping the same language consistent across &lt;br&gt;every application." data-ru="Отвечала за визуальную айдентику и логотип, а также &lt;br&gt;за дизайн и адаптацию айдентики на разные носители.">Отвечала за визуальную айдентику и логотип, а также <br>за дизайн и адаптацию айдентики на разные носители.</p>
- <p class="project__desc-p--mobile" data-en="Rovno Home crafts custom textiles &lt;br&gt;for apartments, private homes, restaurants, &lt;br&gt;and hotels." data-ru="Rovno Home создаёт текстиль на заказ &lt;br&gt;для квартир, частных домов, ресторанов &lt;br&gt;и гостиниц.">Rovno Home создаёт текстиль на заказ <br>для квартир, частных домов, ресторанов <br>и гостиниц.</p>
- <p class="project__desc-p--mobile" data-en="Shaped the visual identity from the logo down &lt;br&gt;to the packaging, keeping the same language &lt;br&gt;consistent across every application." data-ru="Отвечала за визуальную айдентику &lt;br&gt;и логотип, а также за дизайн и адаптацию &lt;br&gt;айдентики на разные носители.">Отвечала за визуальную айдентику <br>и логотип, а также за дизайн и адаптацию <br>айдентики на разные носители.</p>
-          <span class="project__see project__see--soon" data-en="A case study is coming soon." data-ru="Скоро будет кейс">Скоро будет кейс</span>
+ <p>Rovno Home создаёт текстиль на заказ для квартир, <br>частных домов, ресторанов и гостиниц.</p>
+ <p>Отвечала за визуальную айдентику и логотип, а также <br>за дизайн и адаптацию айдентики на разные носители.</p>
+ <p class="project__desc-p--mobile">Rovno Home создаёт текстиль на заказ <br>для квартир, частных домов, ресторанов <br>и гостиниц.</p>
+ <p class="project__desc-p--mobile">Отвечала за визуальную айдентику <br>и логотип, а также за дизайн и адаптацию <br>айдентики на разные носители.</p>
+          <span class="project__see project__see--soon">Скоро будет кейс</span>
         </div>
       </div>
       <hr class="project__divider" />
     </article>
 
     <article class="project">
-      <div class="project__carousel" role="button" tabindex="0" aria-label="Фонд «Вызов»: изображения, стрелки листают" data-cursor-label="1/15" data-cursor-label-en="1/15" data-cursor-label-ru="1/15" data-cursor-kind="see">
+      <div class="project__carousel" role="button" tabindex="0" aria-label="Фонд «Вызов»: изображения, стрелки листают" data-cursor-label="1/15" data-cursor-kind="see">
         <div class="carousel__track">
           <div class="carousel__slide carousel__slide--desktop"><div class="carousel__cell"><img data-src="images/foundation-c01.webp" data-srcset="images/foundation-c01-1077.webp 1077w, images/foundation-c01.webp 1920w" sizes="(max-width: 700px) 200vw, 959px" alt="Фонд «Вызов»" loading="lazy" decoding="async"></div></div>
           <div class="carousel__slide carousel__slide--desktop"><div class="carousel__cell"><img data-src="images/foundation-c02.webp" data-srcset="images/foundation-c02-1077.webp 1077w, images/foundation-c02.webp 1920w" sizes="(max-width: 700px) 200vw, 959px" alt="Фонд «Вызов»" loading="lazy" decoding="async"></div></div>
@@ -2568,20 +2526,20 @@
       </div>
       <div class="project__row">
         <h2 class="project__title">
-          <span class="project__badge" data-en="&lt;span class=&quot;project__badge-title&quot;&gt;Foundation «Vyzov»&lt;/span&gt;" data-ru="&lt;span class=&quot;project__badge-title&quot;&gt;Фонд «Вызов»&lt;/span&gt;"><span class="project__badge-title">Фонд «Вызов»</span></span>
+          <span class="project__badge"><span class="project__badge-title">Фонд «Вызов»</span></span>
         </h2>
         <div class="project__desc">
- <p data-en="The Foundation's mission is to bring recognition to scientists &lt;br&gt;whose achievements change lives for the better." data-ru="Миссия фонда — открыть миру имена учёных, чьи дости- &lt;br&gt;жения меняют жизнь к лучшему.">Миссия фонда — открыть миру имена учёных, чьи дости- <br>жения меняют жизнь к лучшему.</p>
- <p data-en="Built the shared identity for the foundation and its award. &lt;br&gt;Designed a separate logo for the exhibition. Directed &lt;br&gt;specialists in developing different elements of the identity." data-ru="Создала единую айдентику для фонда и премии, а также &lt;br&gt;отдельный логотип для выставки. Руководила специалистами &lt;br&gt;в разработке различных элементов фирменного стиля.">Создала единую айдентику для фонда и премии, а также <br>отдельный логотип для выставки. Руководила специалистами <br>в разработке различных элементов фирменного стиля.</p>
- <p class="project__desc-p--mobile" data-en="The Foundation's mission is to bring &lt;br&gt;recognition to scientists whose achievements &lt;br&gt;change lives for the better." data-ru="Миссия фонда — открыть миру имена &lt;br&gt;учёных, чьи достижения меняют жизнь &lt;br&gt;к лучшему.">Миссия фонда — открыть миру имена <br>учёных, чьи достижения меняют жизнь <br>к лучшему.</p>
- <p class="project__desc-p--mobile" data-en="Built the shared identity for the foundation &lt;br&gt;and its award. Designed a separate logo for the &lt;br&gt;exhibition. Directed specialists in developing &lt;br&gt;different elements of the identity." data-ru="Создала единую айдентику для фонда &lt;br&gt;и премии, а также отдельный логотип &lt;br&gt;для выставки. Руководила специалистами &lt;br&gt;в разработке различных элементов &lt;br&gt;фирменного стиля.">Создала единую айдентику для фонда <br>и премии, а также отдельный логотип <br>для выставки. Руководила специалистами <br>в разработке различных элементов <br>фирменного стиля.</p>
+ <p>Миссия фонда — открыть миру имена учёных, чьи дости- <br>жения меняют жизнь к лучшему.</p>
+ <p>Создала единую айдентику для фонда и премии, а также <br>отдельный логотип для выставки. Руководила специалистами <br>в разработке различных элементов фирменного стиля.</p>
+ <p class="project__desc-p--mobile">Миссия фонда — открыть миру имена <br>учёных, чьи достижения меняют жизнь <br>к лучшему.</p>
+ <p class="project__desc-p--mobile">Создала единую айдентику для фонда <br>и премии, а также отдельный логотип <br>для выставки. Руководила специалистами <br>в разработке различных элементов <br>фирменного стиля.</p>
         </div>
       </div>
       <hr class="project__divider" />
     </article>
 
     <article class="project">
-      <div class="project__carousel" role="button" tabindex="0" aria-label="Basarab: изображения, стрелки листают" data-cursor-label="1/16" data-cursor-label-en="1/16" data-cursor-label-ru="1/16" data-cursor-kind="see">
+      <div class="project__carousel" role="button" tabindex="0" aria-label="Basarab: изображения, стрелки листают" data-cursor-label="1/16" data-cursor-kind="see">
         <div class="carousel__track">
           <div class="carousel__slide carousel__slide--desktop"><div class="carousel__cell"><img src="images/basarab-c01.webp?v=2" srcset="images/basarab-c01-1077.webp?v=2 1077w, images/basarab-c01.webp?v=2 1920w" sizes="(max-width: 700px) 200vw, 959px" alt="Basarab" loading="lazy" decoding="async"></div></div>
           <div class="carousel__slide carousel__slide--pair carousel__slide--desktop"><div class="carousel__cell"><img data-src="images/basarab-c03.webp?v=3" data-srcset="images/basarab-c03-1077.webp?v=3 1077w, images/basarab-c03.webp?v=3 1920w" sizes="(max-width: 700px) 200vw, 959px" alt="Basarab" loading="lazy" decoding="async"></div></div>
@@ -2619,42 +2577,21 @@
       </div>
       <div class="project__row">
         <h2 class="project__title">
-          <span class="project__badge" data-en="&lt;span class=&quot;project__badge-title&quot;&gt;Basarab&lt;/span&gt;" data-ru="&lt;span class=&quot;project__badge-title&quot;&gt;Basarab&lt;/span&gt;"><span class="project__badge-title">Basarab</span></span>
+          <span class="project__badge"><span class="project__badge-title">Basarab</span></span>
         </h2>
         <div class="project__desc">
- <p data-en="Basarab is a family-run footwear brand with its own &lt;br&gt;production, making well-made shoes for everyday life." data-ru="Basarab — семейный бренд обуви, который делает &lt;br&gt;классную, качественную обувь для повседневной жизни.">Basarab — семейный бренд обуви, который делает <br>классную, качественную обувь для повседневной жизни.</p>
- <p data-en="Designed the visual identity and logo. Guided the team &lt;br&gt;in designing the touchpoints and preparing the technical &lt;br&gt;materials for the new identity." data-ru="Разработала визуальную айдентику и логотип. Руководила &lt;br&gt;командой при разработке носителей и подготовке макетов &lt;br&gt;для производства в рамках новой айдентики.">Разработала визуальную айдентику и логотип. Руководила <br>командой при разработке носителей и подготовке макетов <br>для производства в рамках новой айдентики.</p>
- <p class="project__desc-p--mobile" data-en="Basarab is a family-run footwear brand with &lt;br&gt;its own production, making well-made shoes &lt;br&gt;for everyday life." data-ru="Basarab — семейный бренд обуви, &lt;br&gt;который делает классную, качественную &lt;br&gt;обувь для повседневной жизни.">Basarab — семейный бренд обуви, <br>который делает классную, качественную <br>обувь для повседневной жизни.</p>
- <p class="project__desc-p--mobile" data-en="Designed the visual identity and logo. &lt;br&gt;Guided the team in designing the touchpoints &lt;br&gt;and preparing the technical materials for the &lt;br&gt;new identity." data-ru="Разработала визуальную айдентику &lt;br&gt;и логотип. Руководила командой &lt;br&gt;при разработке носителей и подготовке &lt;br&gt;макетов для производства в рамках новой &lt;br&gt;айдентики.">Разработала визуальную айдентику <br>и логотип. Руководила командой <br>при разработке носителей и подготовке <br>макетов для производства в рамках новой <br>айдентики.</p>
+ <p>Basarab — семейный бренд обуви, который делает <br>классную, качественную обувь для повседневной жизни.</p>
+ <p>Разработала визуальную айдентику и логотип. Руководила <br>командой при разработке носителей и подготовке макетов <br>для производства в рамках новой айдентики.</p>
+ <p class="project__desc-p--mobile">Basarab — семейный бренд обуви, <br>который делает классную, качественную <br>обувь для повседневной жизни.</p>
+ <p class="project__desc-p--mobile">Разработала визуальную айдентику <br>и логотип. Руководила командой <br>при разработке носителей и подготовке <br>макетов для производства в рамках новой <br>айдентики.</p>
         </div>
       </div>
       <hr class="project__divider" />
     </article>
 
-    <article class="project" hidden>
-      <div class="project__media" data-cursor-label="скоро" data-cursor-label-en="soon" data-cursor-label-ru="скоро" data-cursor-kind="soon">
-        <picture>
-          <source media="(max-width: 700px)" srcset="images/cover-09-m.webp">
-          <img loading="lazy" src="images/cover-09.webp?v=2" srcset="images/cover-09-1077.webp?v=2 1077w, images/cover-09.webp?v=2 1920w" sizes="(max-width: 900px) 100vw, 959px" alt="Nadoswap">
-        </picture>
-      </div>
-      <div class="project__row">
-        <h2 class="project__title">
-          <span class="project__badge" data-en="&lt;span class=&quot;project__badge-title&quot;&gt;Nadoswap&lt;/span&gt;" data-ru="&lt;span class=&quot;project__badge-title&quot;&gt;Nadoswap&lt;/span&gt;"><span class="project__badge-title">Nadoswap</span></span>
-        </h2>
-        <div class="project__desc">
- <p data-en="Nadoswap is an independent crypto exchange &lt;br&gt;monitoring service that helps pick the best route." data-ru="Независимый сервис мониторинга криптообменников, &lt;br&gt;который помогает выбрать лучший маршрут обмена.">Независимый сервис мониторинга криптообменников, <br>который помогает выбрать лучший маршрут обмена.</p>
- <p data-en="Built the visual system from the logo through &lt;br&gt;presentations, templates, and generative 3D content." data-ru="Выстроила визуальную систему от логотипа до презентаций, &lt;br&gt;шаблонов и генеративного 3D-контента.">Выстроила визуальную систему от логотипа до презентаций, <br>шаблонов и генеративного 3D-контента.</p>
- <p class="project__desc-p--mobile" data-en="Nadoswap is an independent crypto exchange &lt;br&gt;monitoring service that helps pick the best &lt;br&gt;route." data-ru="Независимый сервис мониторинга &lt;br&gt;криптообменников, который помогает &lt;br&gt;выбрать лучший маршрут обмена.">Независимый сервис мониторинга <br>криптообменников, который помогает <br>выбрать лучший маршрут обмена.</p>
- <p class="project__desc-p--mobile" data-en="Built the visual system from the logo through &lt;br&gt;presentations, templates, and generative 3D &lt;br&gt;content." data-ru="Выстроила визуальную систему &lt;br&gt;от логотипа до презентаций, шаблонов &lt;br&gt;и генеративного 3D-контента.">Выстроила визуальную систему <br>от логотипа до презентаций, шаблонов <br>и генеративного 3D-контента.</p>
-          <span class="project__see project__see--soon" data-en="A case study is coming soon." data-ru="Скоро будет кейс">Скоро будет кейс</span>
-        </div>
-      </div>
-      <hr class="project__divider" />
-    </article>
 
     <article class="project" id="insiders-club">
-      <div class="project__carousel" role="button" tabindex="0" aria-label="Insiders Club: изображения, стрелки листают" data-cursor-label="1/7" data-cursor-label-en="1/7" data-cursor-label-ru="1/7" data-cursor-kind="see">
+      <div class="project__carousel" role="button" tabindex="0" aria-label="Insiders Club: изображения, стрелки листают" data-cursor-label="1/7" data-cursor-kind="see">
         <div class="carousel__track">
           <div class="carousel__slide">
             <div class="carousel__cell">
@@ -3069,40 +3006,19 @@
       </div>
       <div class="project__row">
         <h2 class="project__title">
-          <span class="project__badge" data-en="&lt;span class=&quot;project__badge-title&quot;&gt;Insiders Club&lt;/span&gt;" data-ru="&lt;span class=&quot;project__badge-title&quot;&gt;Insiders Club&lt;/span&gt;"><span class="project__badge-title">Insiders Club</span></span>
+          <span class="project__badge"><span class="project__badge-title">Insiders Club</span></span>
         </h2>
         <div class="project__desc">
- <p data-en="Insiders Club is a media platform &lt;br&gt;about mobile app development." data-ru="Insiders Club — медиаплатформа &lt;br&gt;о разработке мобильных приложений.">Insiders Club — медиаплатформа <br>о разработке мобильных приложений.</p>
-          <p data-en="Designed the logo and visual identity. &lt;br&gt;Created the homepage and inner pages and adapted the layouts &lt;br&gt;for different screen sizes." data-ru="Разработала логотип и визуальную айдентику. &lt;br&gt;Спроектировала главную и внутренние страницы сайта, &lt;br&gt;адаптировала дизайн под разные размеры экранов.">Разработала логотип и визуальную айдентику. <br>Спроектировала главную и внутренние страницы сайта, <br>адаптировала дизайн под разные размеры экранов.</p>
-          <p class="project__desc-p--mobile" data-en="Insiders Club is a media platform &lt;br&gt;about mobile app development." data-ru="Insiders Club — медиаплатформа &lt;br&gt;о разработке мобильных приложений.">Insiders Club — медиаплатформа <br>о разработке мобильных приложений.</p>
-          <p class="project__desc-p--mobile" data-en="Designed the logo and visual &lt;br&gt;identity. Created the homepage &lt;br&gt;and inner pages and adapted the layouts &lt;br&gt;for different screen sizes." data-ru="Разработала логотип и визуальную &lt;br&gt;айдентику. Спроектировала главную &lt;br&gt;и внутренние страницы сайта, &lt;br&gt;адаптировала дизайн под разные &lt;br&gt;размеры экранов.">Разработала логотип и визуальную <br>айдентику. Спроектировала главную <br>и внутренние страницы сайта, <br>адаптировала дизайн под разные <br>размеры экранов.</p>
-          <span class="project__see project__see--soon" data-en="A case study is coming soon." data-ru="Скоро будет кейс">Скоро будет кейс</span>
+ <p>Insiders Club — медиаплатформа <br>о разработке мобильных приложений.</p>
+          <p>Разработала логотип и визуальную айдентику. <br>Спроектировала главную и внутренние страницы сайта, <br>адаптировала дизайн под разные размеры экранов.</p>
+          <p class="project__desc-p--mobile">Insiders Club — медиаплатформа <br>о разработке мобильных приложений.</p>
+          <p class="project__desc-p--mobile">Разработала логотип и визуальную <br>айдентику. Спроектировала главную <br>и внутренние страницы сайта, <br>адаптировала дизайн под разные <br>размеры экранов.</p>
+          <span class="project__see project__see--soon">Скоро будет кейс</span>
         </div>
       </div>
       <hr class="project__divider" />
     </article>
 
-    <article class="project" hidden>
-      <div class="project__media" data-cursor-label="скоро" data-cursor-label-en="soon" data-cursor-label-ru="скоро" data-cursor-kind="soon">
-        <picture>
-          <source media="(max-width: 700px)" srcset="images/cover-11-m.webp?v=3">
-          <img loading="lazy" src="images/cover-11.webp?v=2" srcset="images/cover-11-1077.webp?v=2 1077w, images/cover-11.webp?v=2 1920w" sizes="(max-width: 900px) 100vw, 959px" alt="3I Tech">
-        </picture>
-      </div>
-      <div class="project__row">
-        <h2 class="project__title">
-          <span class="project__badge" data-en="&lt;span class=&quot;project__badge-title&quot;&gt;3I Tech&lt;/span&gt;" data-ru="&lt;span class=&quot;project__badge-title&quot;&gt;3I Tech&lt;/span&gt;"><span class="project__badge-title">3I Tech</span></span>
-        </h2>
-        <div class="project__desc">
- <p data-en="3I Tech is a Russian AI vendor building speech &lt;br&gt;technology, voice biometrics, and LLM assistants." data-ru="3I Tech — российский вендор ИИ-решений, &lt;br&gt;разрабатывающий речевые технологии, голосовую &lt;br&gt;биометрию и LLM-ассистентов.">3I Tech — российский вендор ИИ-решений, <br>разрабатывающий речевые технологии, голосовую <br>биометрию и LLM-ассистентов.</p>
- <p data-en="Designed the visual identity, adapted it across sub-brands, &lt;br&gt;and built a tool for generating brand graphics" data-ru="Сформировала визуальную айдентику, адаптировала &lt;br&gt;её под суб-бренды и разработала инструмент для генерации &lt;br&gt;брендовой графики.">Сформировала визуальную айдентику, адаптировала <br>её под суб-бренды и разработала инструмент для генерации <br>брендовой графики.</p>
- <p class="project__desc-p--mobile" data-en="3I Tech is a Russian AI vendor building &lt;br&gt;speech technology, voice biometrics, &lt;br&gt;and LLM assistants." data-ru="3I Tech — российский вендор ИИ-решений, &lt;br&gt;разрабатывающий речевые технологии, &lt;br&gt;голосовую биометрию и LLM-ассистентов.">3I Tech — российский вендор ИИ-решений, <br>разрабатывающий речевые технологии, <br>голосовую биометрию и LLM-ассистентов.</p>
- <p class="project__desc-p--mobile" data-en="Designed the visual identity, adapted it across &lt;br&gt;sub-brands, and built a tool for generating &lt;br&gt;brand graphics" data-ru="Сформировала визуальную айдентику, &lt;br&gt;адаптировала её под суб-бренды &lt;br&gt;и разработала инструмент для генерации &lt;br&gt;брендовой графики.">Сформировала визуальную айдентику, <br>адаптировала её под суб-бренды <br>и разработала инструмент для генерации <br>брендовой графики.</p>
-          <span class="project__see project__see--soon" data-en="A case study is coming soon." data-ru="Скоро будет кейс">Скоро будет кейс</span>
-        </div>
-      </div>
-      <hr class="project__divider" />
-    </article>
 
   </main>
 
@@ -3215,7 +3131,7 @@
     }
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       var swatches = document.querySelectorAll(
-        '.contact__links a, .knowledge__link, .lang-toggle, .project__badge',
+        '.contact__links a, .knowledge__link, .project__badge',
       );
       var pickColor = function (el) {
         var pick = pickFrom(el);
@@ -3286,58 +3202,6 @@
       },
       { passive: false },
     );
-  })();
-
-  // RU/EN toggle: swaps every [data-en]/[data-ru] node (literal content is Russian, the default).
-  (function () {
-    var toggle = document.getElementById('langToggle');
-    if (!toggle) return;
-    var nodes = document.querySelectorAll('[data-en]');
-    var cursorLabelNodes = document.querySelectorAll('[data-cursor-label-ru]');
-    var langLabelNodes = document.querySelectorAll('[data-lang-en]');
-    var isRu = true;
-    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    toggle.addEventListener('click', function () {
-      isRu = !isRu;
-      var lang = isRu ? 'ru' : 'en';
-      cursorLabelNodes.forEach(function (node) {
-        node.setAttribute(
-          'data-cursor-label',
-          isRu
-            ? node.getAttribute('data-cursor-label-ru')
-            : node.getAttribute('data-cursor-label-en'),
-        );
-      });
-      if (reduceMotion) {
-        nodes.forEach(function (node) {
-          node.innerHTML = node.getAttribute('data-' + lang);
-        });
-        langLabelNodes.forEach(function (node) {
-          node.textContent = node.getAttribute('data-lang-' + lang);
-        });
-        document.documentElement.lang = lang;
-        document.dispatchEvent(new Event('langchange'));
-        return;
-      }
-      nodes.forEach(function (node) {
-        node.style.opacity = '0';
-      });
-      langLabelNodes.forEach(function (node) {
-        node.style.opacity = '0';
-      });
-      setTimeout(function () {
-        nodes.forEach(function (node) {
-          node.innerHTML = node.getAttribute('data-' + lang);
-          node.style.opacity = '1';
-        });
-        langLabelNodes.forEach(function (node) {
-          node.textContent = node.getAttribute('data-lang-' + lang);
-          node.style.opacity = '1';
-        });
-        document.documentElement.lang = lang;
-        document.dispatchEvent(new Event('langchange'));
-      }, 200);
-    });
   })();
 
   // Hero video: the <source media> pair picks the phone/desktop file; this swaps
@@ -3529,7 +3393,6 @@
       };
       syncToggleWidths();
       window.addEventListener('resize', syncToggleWidths);
-      document.addEventListener('langchange', syncToggleWidths);
     }
     function blockBackgroundTouchScroll(event) {
       if (aboutSheet && aboutSheet.contains(event.target)) return;
@@ -3900,8 +3763,6 @@
         var text = (((index % count) + count) % count) + 1 + '/' + count;
         box.toggleAttribute('data-stickers-active', slideAt(index).classList.contains('insiders-art'));
         box.setAttribute('data-cursor-label', text);
-        box.setAttribute('data-cursor-label-en', text);
-        box.setAttribute('data-cursor-label-ru', text);
         counter.textContent = text;
         if (label && box.matches(':hover')) label.textContent = text;
       }

@@ -23,15 +23,13 @@ robots.txt     the site is not meant to be indexed
   language toggle), project list (three carousels and four static covers). The
   standalone case pages were archived on Nov 23 (see CLAUDE.md, commit `84ad928`).
 - **JS**: small IIFEs, each with a one-line comment: Telegram
-  webview fixes, hover colours, wide-screen scrolling, language toggle, hero
+  webview fixes, hover colours, wide-screen scrolling, hero
   video, lazy clips, about sheet, image cyclers, pixel-snapping of covers,
   carousels, cursor label, Foundation animations.
 
 ## Conventions
 
-- **Language.** The site opens in Russian. Every translatable node carries
-  `data-ru` / `data-en` (entity-encoded HTML); its literal content is the
-  Russian copy. The toggle swaps `innerHTML` and sets `<html lang>`.
+- **Language.** Russian copy lives in the markup.
 - **Line breaks are designed.** Copy is hand-broken with `<br>` to match the
   layouts; those paragraphs are `white-space: nowrap` so the browser never adds
   its own breaks. Phone copy has separate `*--mobile` variants where the breaks

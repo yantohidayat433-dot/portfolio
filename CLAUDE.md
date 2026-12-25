@@ -17,7 +17,7 @@ the same commit when a token changes.
 preposition/conjunction/particle (в, к, с, и, а, о, у, на, не, по, за, из,
 от, до, для, при, без, под, что, как, но, же, ли, ту…) and every EN
 article/short preposition is glued to the next word with U+00A0, in every
-variant (desktop, mobile, `data-en`, `data-ru`), whether the line ends at a
+variant (desktop, mobile), whether the line ends at a
 hand-placed `<br>` or wraps naturally. Check new copy for it before
 committing. (Nov 20: every RU short word in the list above plus я, об, во,
 со, ко, или, то, над, про, через, ни, да, бы, and every EN a/an/the/of/and/
@@ -95,34 +95,9 @@ The client asked to be reminded of these, not to do them yet:
   in a new commit on the feature branch (`git checkout origin/v1-oceanic
   -- . && git commit`), then publish as usual, so it stays a fast-forward.
 
-## Bilingual content system
+## Language
 
-Every translatable text node carries a `data-en`/`data-ru` attribute pair
-(HTML-entity-encoded, `&lt;br&gt;` for line breaks) plus **literal
-rendered inner content that must itself be the RU version** — since
-Nov 2026 the site opens in Russian (`isRu = true` in the toggle IIFE,
-`#langToggle` reads «Читать на английском»), and
-a click swaps every `[data-en]` node's `innerHTML` from the matching
-attribute. This means:
-
-- When you add or edit a translatable element, the text you put as its
-  actual (non-attribute) content **is** the Russian copy — it is not a
-  placeholder that JS fills in on load. Forgetting this leaves English
-  showing by default even after you "fixed" `data-ru`.
-- Cursor labels carry all three: `data-cursor-label` (= RU, the default),
-  `data-cursor-label-en`, `data-cursor-label-ru`. The mobile pill's
-  `.lang-fade` spans likewise hold the RU text literally.
-- A link inside a swapped paragraph must not live inside the swapped
-  node's innerHTML (the swap would recreate it and drop its hover-colour
-  listeners): split the paragraph into a `[data-en]` text span plus a
-  `[data-en]` `<a>` (the bio's Telegram link was built this way until
-  Nov 23; see git history for `.intro__p-part` + `.intro__link`).
-- Russian copy always uses «ё» (её, ещё, моём, учёных, вёрстки…), even
-  if a client PDF spells it with «е».
-- Nav/next-project "prev/next" style links follow the same pattern.
-- There is no language-aware mechanism for `alt` attributes or anything
-  outside `[data-en]` — those stay in whatever language they were written
-  in regardless of toggle state. The toggle also sets `<html lang>`.
+Russian only. Keep copy directly in the markup. See UI-KIT.md for current typography.
 
 ## Type tokens (Nov 2026, client-approved)
 
@@ -196,13 +171,7 @@ hidden ≥1330), plain `<br>` (both); the media blocks just above the first
 «8 лет», «её до полной», «Ищу смыслы», «вашу команду», «буду рада
 познакомиться».
 
-**Static covers (Nov 23).** Rovno, Nadoswap, App Insiders and 3I Tech covers are
-her frames in section `129:3531` «cases covers»: desktop 960×600 at 2x
-(`cover-08…11.webp` + `-1077`), phone 1080×1350 1:1 (`cover-NN-m.webp`, picked by
-the `<picture>` source); `.project__media` is 4:5 on phones like the carousels.
-q per file by the fine-detail test (Rovno 96, App Insiders 90 where the grain
-plateaus, Nadoswap 88, 3I Tech 92–93; Nadoswap desktop and both 3I Tech files re-exported
-later on Nov 23 after her edits, `?v=2`). Rovno re-done Nov 25 from `138:13010` (desktop)
+**Static covers (Nov 23).** Rovno re-done Nov 25 from `138:13010` (desktop)
 and `145:488` (phone), q94, `?v=2`. Rovno's card became a `.project__carousel` on
 Nov 27 (cursor «n/2» instead of «скоро»): slide 1 = the cover (desktop/phone
 slides), slide 2 = her `138:13082` bags (desktop, `rovno-s02` + `-1077`,
@@ -212,7 +181,7 @@ q96, re-exported Nov 27 after her edits, `?v=2`) and her phone frame `181:1920`
 is ours (q93): the two middle columns of a 2.5234x export, x 361–789, y 32–567 of
 960x600, so the side margins equal the column gap. Nov 30: an interior with the logo is slide 2 (since Dec 1 her bedroom `187:2326` + phone `187:2624`, `rovno-s04`/`-m04` `?v=2`, q93–94; first it was her living room `187:2303`, notes on that follow), so bags and grid are 3 and 4 (files keep their names): desktop `rovno-s04` + `-1077` (q86); phone `rovno-m04` is ours, rebuilt from her raw photo (export = photo × .793, a 20.7% black veil) at the photo's full height, x 159.6–800.4 of the frame, with the logo alpha recovered from the 2x export at the same scene scale (56% of the width), so the logo isn't crowded at 4:5. Later on Nov 30: the grid's phone slide became her own frame `187:2633` (`rovno-m03` `?v=2`, q88), and her gift card went in as slide 5: desktop `187:2454` (`rovno-s05` + `-1077`), phone `187:2639` (`rovno-m05`), both re-exported after her three emboss edits, `?v=4`, q93–94. Dec 1: slide 6, desktop only (phone set stays at 5 until she sends a frame), is her billboard `187:3813` (956x600, so `rovno-s06` is 1912x1200; cover-fit hides the 0.4% difference), q86; Dec 1 re-export with the new headline «…интерьера», `?v=2`. The old `grid-08…11` files are gone.
 
-**Home order (Dec 1, client):** Vocamate, Rovno, Foundation, Basarab, Nadoswap, App Insiders, 3I Tech (Rovno and Basarab swapped; numbers are a CSS counter, so moving an `<article class="project">` is all it takes). Dec 2: Nadoswap, App Insiders and 3I Tech are hidden «пока» with the `hidden` attribute on their `<article>` (`.project[hidden]` forces `display:none`), the client wants to keep working on them; delete the attribute to bring one back. The counter skips hidden articles, so the visible ones stay 1–4.
+**Home order:** Vocamate, Rovno, Foundation, Basarab, App Insiders.
 
 **Phone home (≤700px, Nov 19, after actualsource.work).** 15px (.9375rem)
 gutters, topbar logo on the same line; covers full width at 16:10 like desktop (carousels are 4:5 on phones since
@@ -230,7 +199,7 @@ under `touch-action: pan-y`; on release it lands on the next slide past 20% of
 the width or on a flick faster than 0.3px/ms over the last 100ms, else springs
 back; dragging right from slide 1 wraps to the last via the clone), and their «n/x» sits at the
 right end of the title row (`.project__count`, added by the carousel IIFE).
-Three phone desc paragraphs (Vocamate's second, 3I Tech's, App Insiders')
+Two phone desc paragraphs (Vocamate's second, App Insiders')
 were re-wrapped greedily at the iPhone 13 column (359px) with short words
 glued: their old breaks overflowed and left «Участвовала» alone. The «Почитать
 обо мне» pill is unchanged.
@@ -464,7 +433,6 @@ right, the citylight street poster top); those were patched from the
 neighbouring row. Citylight posters in a carousel now load as soon as the
 carousel is near (they used to load on arrival, so the screen was empty at
 first). Phone goals: the bottom card is 55% clearer (`TALL_BOTTOM_CLEAR`).
-3I Tech phone cover `?v=3` (bigger logo).
 
 **Rovno last slide (Dec 1).** A shared `--pair` slide after the billboard (her
 frame `187:2959` «rovno 1440 - 28»): left = her boxes half (`rovno-s07l` q94
@@ -519,10 +487,7 @@ pills), divider, contacts, lang toggle. Contacts since Nov 10: «Написат�
 мне» (`https://t.me/Ivanvika`) and «Почта» (`mailto:vknkta@yandex.ru`) only.
 Instagram and «Скачать PDF» were removed until the client sends links; their
 CSS went in the Nov 19 cleanup, a plain extra `<a>` in `.contact__links` is
-enough to bring one back (`UI-KIT.md` §5). The lang toggle is hidden with the `hidden` attribute
-(`.lang-toggle[hidden]` forces `display:none`, the toggle IIFE still binds):
-one of two sanctioned exceptions to "no hidden markup" (the other: the three hidden projects, Dec 2), at the client's request,
-so it can come back by deleting the attribute. Inline pills (`.knowledge__link`) use
+enough to bring one back (`UI-KIT.md` §5). Inline pills (`.knowledge__link`) use
 `box-decoration-break: clone` plus `padding: .05em 0` (≥701; Plex's glyph
 box is 1.3em in a 1.4em line) so each line's plate fills the line box and
 two-line plates touch. Desktop vertical rhythm was
