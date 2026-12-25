@@ -493,10 +493,25 @@
       color: var(--color-ink);
     }
 
-    .project__badge-title {
-      display: inline;
-      background-color: var(--color-plate);
+    @media (max-width: 900px) {
+      .project__row:has(.vocamate-copy) { scroll-margin-top: 5rem; }
     }
+
+    .projects .project__desc.vocamate-copy {
+      display: block;
+      text-wrap: pretty;
+      max-width: 34em;
+      white-space: normal;
+    }
+
+    .projects .vocamate-copy p:not(.project__desc-p--mobile) {
+      display: block;
+      margin: 0;
+    }
+
+    .projects .vocamate-copy p + p:not(.project__desc-p--mobile) { margin-top: 10px; }
+
+    .project__row { --case-indent: 49px; }
 
     /* ---------- Project list: logo scroll-to-top transition; animation slot base ---------- */
 
@@ -632,22 +647,9 @@
 
       .project__title::before {
         content: counter(project);
-        flex: 0 0 49px;
+        flex: 0 0 var(--case-indent);
       }
 
-      .project__badge {
-        display: inline;
-        appearance: none;
-        border: none;
-        margin: 0;
-        padding: 0;
-        text-align: left;
-        cursor: pointer;
-      }
-
-      span.project__badge:not([role="button"]) {
-        cursor: default;
-      }
 
       .project__desc {
         margin-top: 16px;
@@ -663,7 +665,6 @@
       }
 
       .intro__p,
-      .project__badge,
       .project__desc p {
         transition: opacity 0.15s ease;
       }
@@ -1212,19 +1213,8 @@
         transform: scale(0.96);
       }
 
-      .project__badge {
-        display: inline;
-        appearance: none;
-        border: none;
-        margin: 0;
-        padding: 0;
-        font: inherit;
-        text-align: left;
-        cursor: pointer;
-      }
 
       .intro__p,
-      .project__badge,
       .project__desc-p--mobile {
         transition: opacity 0.15s ease;
       }
@@ -1406,6 +1396,7 @@
       }
 
       .project__row {
+        --case-indent: 3.0625rem;
         margin-top: 0.9375rem;
         counter-increment: project;
       }
@@ -1418,7 +1409,7 @@
 
       .project__title::before {
         content: counter(project);
-        flex: 0 0 3.0625rem;
+        flex: 0 0 var(--case-indent);
       }
 
       .project__count {
@@ -2183,14 +2174,11 @@
       </div>
       <div class="project__row">
         <h2 class="project__title">
-          <a class="project__badge" href="https://www.behance.net/gallery/235073919/Vocamate-AI-Brand-Identity-Website" target="_blank" rel="noopener noreferrer"><span class="project__badge-title">Vocamate AI</span></a>
+          <span>Vocamate AI</span>
         </h2>
-        <div class="project__desc">
- <p>Vocamate AI — платформа для создания ИИ-ботов <br>и комплексной автоматизации бизнес-процессов.</p>
- <p>Разработала логотип и айдентику, привлекала специалистов <br>при создании разных носителей от иконок до мерча. Участвовала <br>в разработке дизайна для голосового помощника.</p>
- <p class="project__desc-p--mobile">Vocamate AI — платформа для создания <br>ИИ-ботов и комплексной автоматизации <br>бизнес-процессов.</p>
- <p class="project__desc-p--mobile">Разработала логотип и айдентику, <br>привлекала специалистов при создании <br>разных носителей от иконок до мерча. <br>Участвовала в разработке дизайна <br>для голосового помощника.</p>
-          <a class="project__see" href="https://www.behance.net/gallery/235073919/Vocamate-AI-Brand-Identity-Website" target="_blank" rel="noopener noreferrer">Смотреть <span class="project__see-arrow">→</span></a>
+        <div class="project__desc vocamate-copy">
+          <p>Vocamate AI разрабатывает разговорные интерфейсы на базе искусственного интеллекта. Их используют в службах поддержки, медицине, ретейле и даже в энергетике.</p>
+          <p>Разработала визуальную концепцию и логотип. Формы из знака и игру света превратила в графическую систему, которая работает в разных масштабах, от иконок до наружной рекламы. Участвовала в создании визуального образа голосового помощника. Вместе со своей командой занималась дизайн-поддержкой бренда.</p>
         </div>
       </div>
       <hr class="project__divider" />
@@ -2221,7 +2209,7 @@
       </div>
       <div class="project__row">
         <h2 class="project__title">
-          <span class="project__badge"><span class="project__badge-title">Rovno Home</span></span>
+          <span>Rovno Home</span>
         </h2>
         <div class="project__desc">
  <p>Rovno Home создаёт текстиль на заказ для квартир, <br>частных домов, ресторанов и гостиниц.</p>
@@ -2529,7 +2517,7 @@
       </div>
       <div class="project__row">
         <h2 class="project__title">
-          <span class="project__badge"><span class="project__badge-title">Фонд «Вызов»</span></span>
+          <span>Фонд «Вызов»</span>
         </h2>
         <div class="project__desc">
  <p>Миссия фонда — открыть миру имена учёных, чьи дости- <br>жения меняют жизнь к лучшему.</p>
@@ -2580,7 +2568,7 @@
       </div>
       <div class="project__row">
         <h2 class="project__title">
-          <span class="project__badge"><span class="project__badge-title">Basarab</span></span>
+          <span>Basarab</span>
         </h2>
         <div class="project__desc">
  <p>Basarab — семейный бренд обуви, который делает <br>классную, качественную обувь для повседневной жизни.</p>
@@ -3009,7 +2997,7 @@
       </div>
       <div class="project__row">
         <h2 class="project__title">
-          <span class="project__badge"><span class="project__badge-title">Insiders Club</span></span>
+          <span>Insiders Club</span>
         </h2>
         <div class="project__desc">
  <p>Insiders Club — медиаплатформа <br>о разработке мобильных приложений.</p>
@@ -3134,21 +3122,13 @@
     }
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       var swatches = document.querySelectorAll(
-        '.contact__links a, .knowledge__link, .project__badge',
+        '.contact__links a, .knowledge__link',
       );
       var pickColor = function (el) {
         var pick = pickFrom(el);
         activeColors.set(el, pick.bg);
-        var parts = el.querySelectorAll('.project__badge-title');
-        if (parts.length) {
-          parts.forEach(function (part) {
-            part.style.backgroundColor = pick.bg;
-            part.style.color = pick.text;
-          });
-        } else {
-          el.style.backgroundColor = pick.bg;
-          el.style.color = pick.text;
-        }
+        el.style.backgroundColor = pick.bg;
+        el.style.color = pick.text;
       };
       swatches.forEach(function (el) {
         el.addEventListener('mouseenter', function () {
