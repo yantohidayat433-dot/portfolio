@@ -499,17 +499,33 @@
 
     .projects .project__desc.vocamate-copy {
       display: block;
-      text-wrap: pretty;
-      max-width: 34em;
+      text-wrap: wrap;
+      max-width: calc(34em + var(--case-indent));
       white-space: normal;
     }
 
     .projects .vocamate-copy p:not(.project__desc-p--mobile) {
+      max-width: 34em;
       display: block;
       margin: 0;
     }
 
     .projects .vocamate-copy p + p:not(.project__desc-p--mobile) { margin-top: 10px; }
+
+    .project__toggle {
+      display: block;
+      appearance: none;
+      margin: 10px 0 0;
+      padding: 0;
+      border: 0;
+      font: inherit;
+      color: inherit;
+      background: var(--color-plate);
+      cursor: pointer;
+    }
+
+    #vocamate-role { margin-top: 10px; }
+    #vocamate-role > p { margin-left: var(--case-indent); }
 
     .project__desc .project__credit { color: var(--color-muted); }
 
@@ -2179,9 +2195,12 @@
           <span>Vocamate AI</span>
         </h2>
         <div class="project__desc vocamate-copy">
-          <p>Vocamate AI разрабатывает разговорные интерфейсы на базе искусственного интеллекта. Их используют в службах поддержки, медицине, ретейле и даже в энергетике.</p>
-          <p>Разработала визуальную концепцию и логотип. Формы из знака и игру света превратила в графическую систему, которая работает в разных масштабах, от иконок до наружной рекламы. Участвовала в создании визуального образа голосового помощника. Вместе со своей командой занималась дизайн-поддержкой бренда.</p>
-          <p class="project__credit">Работала в партнёрстве со студией Origin Design.</p>
+          <p>Логотип и айдентика для Vocamate AI. Компания разрабатывает разговорные интерфейсы на базе искусственного интеллекта, которые используют в медицине, ретейле и даже в энергетике.</p>
+          <button type="button" class="project__toggle" aria-expanded="false" aria-controls="vocamate-role">Что именно я делала</button>
+          <div id="vocamate-role" hidden>
+            <p>Разработала визуальную концепцию и логотип. Формы из знака и игру света превратила в графическую систему, которая работает в разных масштабах, от иконок до наружной рекламы. Участвовала в создании визуального образа голосового помощника. Вместе со своей командой занималась дизайн-поддержкой бренда.</p>
+            <p class="project__credit">Работала в партнёрстве со студией Origin Design.</p>
+          </div>
         </div>
       </div>
       <hr class="project__divider" />
@@ -3050,6 +3069,15 @@
     }
   })();
 
+  document.querySelectorAll('.project__toggle').forEach(function (button) {
+    var panel = document.getElementById(button.getAttribute('aria-controls'));
+    button.addEventListener('click', function () {
+      panel.hidden = !panel.hidden;
+      button.setAttribute('aria-expanded', String(!panel.hidden));
+      button.textContent = panel.hidden ? 'Что именно я делала' : 'Окей, понятно';
+    });
+  });
+
   // Phone: explicit pressed state for links (iOS can skip :active when handing off to another app).
   (function () {
     if (!window.matchMedia('(max-width: 700px)').matches) return;
@@ -3125,7 +3153,7 @@
     }
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       var swatches = document.querySelectorAll(
-        '.contact__links a, .knowledge__link',
+        '.contact__links a, .knowledge__link, .project__toggle',
       );
       var pickColor = function (el) {
         var pick = pickFrom(el);
