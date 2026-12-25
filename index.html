@@ -2086,12 +2086,12 @@
     </a>
   </div>
 
-  <button type="button" class="mobile-about-toggle" data-about-toggle>
+  <button type="button" class="mobile-about-toggle" data-about-toggle aria-controls="mobile-about-sheet" aria-expanded="false">
     <span class="mobile-about-toggle__open">Почитать обо мне</span>
-    <span class="mobile-about-toggle__close">Окей, вернёмся к работам</span>
+    <span class="mobile-about-toggle__close" aria-hidden="true">Окей, вернёмся к работам</span>
   </button>
 
-  <aside class="sidebar" id="mobile-about-sheet">
+  <aside class="sidebar" id="mobile-about-sheet" aria-label="Обо мне">
     <a href="#" class="logo" aria-label="Vika Ivanova">
       <svg class="logo__svg" viewBox="0 0 400 54" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <path d="M373.581 53.3333C366.56 53.3333 362.76 49.6299 362.76 44.5101C362.76 39.4787 366.159 36.8082 373.18 34.2999C376.707 33.0457 378.198 32.4998 379.143 32.1604C381.468 31.3637 381.997 30.2866 381.997 28.7079V27.8226C381.997 25.7274 381.019 24.2962 378.566 24.311C377.011 24.3405 375.761 25.0045 375.617 26.2881C375.553 26.7898 375.569 27.1586 375.537 27.8373C375.168 35.6573 363.289 35.6425 363.289 28.6636C363.289 22.5404 372.699 15.8566 381.067 15.8566C387.367 15.8566 393.747 19.6633 393.667 27.675C393.603 33.6212 393.635 35.0966 393.651 39.7001C393.651 41.6919 394.324 42.4444 396.456 42.71C399.053 42.8133 401.041 45.3068 399.406 48.3168C398.059 50.825 394.917 53.3333 390.589 53.3333C388.633 53.3333 387.014 52.8907 385.491 51.9021C384.177 51.0611 382.686 50.9283 380.33 51.9316C378.085 52.9497 376.434 53.3333 373.581 53.3333ZM375.472 42.9018C375.472 43.7723 376.066 44.3478 377.476 44.3478C380.089 44.3478 381.965 42.4149 381.965 41.0132V40.4673C381.965 39.5673 381.404 39.1836 379.288 39.8329C376.675 40.6296 375.472 41.6772 375.472 42.9018Z" />
@@ -3400,8 +3400,9 @@
     }
     var scrollLocked = false;
     var savedScrollY = 0;
+    var phoneView = window.matchMedia('(max-width: 700px)');
     function lockBodyScroll(lock) {
-      if (!window.matchMedia('(max-width: 700px)').matches) return;
+      if (lock && !phoneView.matches) return;
       if (lock === scrollLocked) return;
       scrollLocked = lock;
       if (document.documentElement.classList.contains('is-telegram-webview')) {
@@ -3436,16 +3437,26 @@
       if (!document.documentElement.classList.contains('is-telegram-webview')) return;
       themeColorMeta.setAttribute('content', open ? '#F2F2F2' : '#ffffff');
     }
+    function syncAboutState() {
+      var open = phoneView.matches && isAboutOpen();
+      aboutSheet.inert = phoneView.matches && !open;
+      projects.inert = open;
+      aboutToggle.setAttribute('aria-expanded', String(open));
+      toggleOpenLabel.setAttribute('aria-hidden', String(open));
+      toggleCloseLabel.setAttribute('aria-hidden', String(!open));
+    }
     function setAboutOpen(open) {
       if (!aboutSheet || !aboutToggle) return;
       if (open === isAboutOpen()) return;
       aboutSheet.classList.toggle('is-open', open);
       aboutToggle.classList.toggle('is-open', open);
+      syncAboutState();
+      if (!open && phoneView.matches) aboutToggle.focus({ preventScroll: true });
       syncThemeColor(open);
       if (open) {
         document.body.classList.toggle('about-open', true);
         requestAnimationFrame(function () {
-          lockBodyScroll(true);
+          if (isAboutOpen()) lockBodyScroll(true);
         });
       } else {
         document.body.classList.toggle('about-open', open);
@@ -3485,9 +3496,7 @@
     function closeAbout() {
       if (!aboutSheet || !isAboutOpen()) return;
       setAboutOpen(false);
-      if (supportsHistory) {
-        history.pushState({ about: false }, '', location.href);
-      }
+      if (supportsHistory && history.state && history.state.about) history.back();
     }
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function scrollProjectsToTop() {
@@ -3523,7 +3532,15 @@
       fallbackId = setTimeout(finish, 900);
     }
     var supportsHistory = !!(window.history && window.history.pushState);
-    if (supportsHistory) history.replaceState({ about: false }, '', location.pathname + location.search);
+    if (supportsHistory && history.state && history.state.about && phoneView.matches) setAboutOpen(true);
+    syncAboutState();
+    phoneView.addEventListener('change', function () {
+      if (!phoneView.matches && isAboutOpen()) closeAbout();
+      syncAboutState();
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && isAboutOpen()) closeAbout();
+    });
     if (aboutToggle) {
       aboutToggle.addEventListener('click', function () {
         if (isAboutOpen()) {
@@ -3548,7 +3565,7 @@
     });
     if (supportsHistory) {
       window.addEventListener('popstate', function (event) {
-        setAboutOpen(!!(event.state && event.state.about));
+        setAboutOpen(!!(phoneView.matches && event.state && event.state.about));
       });
     }
   })();
